@@ -1,13 +1,16 @@
-CC      = gcc
-CFLAGS  = -std=c11 -Wall -Wextra -O2 -Iinclude
-SRC     = $(wildcard src/*.c)
-OBJ     = $(SRC:.c=.o)
-TARGET  = ds_course
+CXX      = g++
+CXXFLAGS = -std=c++17 -Wall -Wextra -O2 -Iinclude
+SRC      = $(wildcard src/*.cpp)
+OBJ      = $(SRC:.cpp=.o)
+TARGET   = ds_course
 
 all: $(TARGET)
 
 $(TARGET): $(OBJ)
-	$(CC) $(CFLAGS) -o $@ $(OBJ)
+	$(CXX) $(CXXFLAGS) -o $@ $(OBJ)
+
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJ) $(TARGET)
