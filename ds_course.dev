@@ -11,8 +11,8 @@ PrivateResource=
 ResourceIncludes=
 MakeIncludes=
 Compiler=
-CppCompiler=-Iinclude -std=c++11 -finput-charset=GBK -fexec-charset=GBK -DDS_GBK_CONSOLE -m32
-Linker=-m32
+CppCompiler=-Iinclude -std=c++11 -finput-charset=GBK -fexec-charset=GBK -DDS_GBK_CONSOLE
+Linker=
 IsCpp=1
 Icon=
 ExeOutput=
