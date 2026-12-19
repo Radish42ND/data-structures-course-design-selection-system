@@ -6,6 +6,7 @@
 # 编译产物
 *.o
 ds_course
+tmp/
 
 # 本地 VS Code 任务配置
 .vscode/tasks.json
