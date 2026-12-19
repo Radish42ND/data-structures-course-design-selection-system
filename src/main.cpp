@@ -1,3 +1,17 @@
+/*
+ * main 模块（模块负责人：joker）：程序入口、主菜单和输入校验。
+ *
+ * 程序流程：
+ *   1. 从 data/courses.csv、data/students.csv 加载数据；
+ *   2. 根据每个学生的 chosen 重算每门课的 enrolled；
+ *   3. 初始化所有候补队列；
+ *   4. 循环显示主菜单，根据选项调用各模块接口；
+ *   5. 退出时保存 CSV；输入结束（EOF）时也会尝试自动保存。
+ *
+ * 这里的 ReadLine/prompt 函数都只是“菜单层”的输入输出代码，
+ * 真正的数据结构和业务逻辑在 conflict.cpp、lottery.cpp、io.cpp 等模块里。
+ * <cstdio> 等 C++ 头文件等价于 C 语言的 <stdio.h> 等。
+ */
 #include <cstdio>
 #include <cstring>
 #include <cstdlib>
@@ -31,7 +45,7 @@ static int read_line(char *buf, int size)
     return 1;
 }
 
-/* 等用户按回车 */
+/* 打印提示后等待用户按回车，让用户有时间看完当前输出。 */
 static void pause_enter(void)
 {
     char b[8];
@@ -66,6 +80,10 @@ static int prompt_int(const char *prompt, int minValue, int maxValue, int *out)
         fflush(stdout);
         if (!read_line(buf, sizeof(buf))) return 0;
 
+        /*
+         * nullptr 是 C++ 的空指针字面量，相当于 C 语言里的 NULL。
+         * strtol 会把 "123" 转成 123，并让 end 指向数字后面的位置。
+         */
         char *end = nullptr;
         long value = strtol(buf, &end, 10);
         while (*end == ' ' || *end == '\t') end++;
@@ -82,7 +100,10 @@ static int prompt_int(const char *prompt, int minValue, int maxValue, int *out)
     }
 }
 
-/* 读取一段非空文本；不允许英文逗号（避免破坏 CSV 格式）。 */
+/*
+ * 读取一段非空文本；不允许英文逗号（避免破坏 CSV 格式）。
+ * 返回 0 表示遇到输入结束（EOF），返回 1 表示读到合法文本并写入 out。
+ */
 static int prompt_text(const char *prompt, char *out, int outSize)
 {
     char buf[256];
@@ -109,7 +130,10 @@ static int prompt_text(const char *prompt, char *out, int outSize)
     }
 }
 
-/* 读取一个时间段，格式为“星期:开始-结束”，例如 1:1-2。 */
+/*
+ * 读取一个时间段，格式为“星期:开始-结束”，例如 1:1-2。
+ * sscanf 中的 %n 会把“已经读取的字符数”写进 pos，用来检查行尾是否还有多余字符。
+ */
 static int prompt_slot(const char *prompt, TimeSlot *slot)
 {
     char buf[128];
@@ -232,7 +256,11 @@ static int adjust_capacity_from_input(Course *courses, int courseCnt)
     return 1;
 }
 
-/* 数据管理二级菜单 */
+/*
+ * 数据管理二级菜单。
+ * 每次进入这个子菜单都重新显示菜单；操作结束后按回车返回。
+ * 0 返回主菜单；遇到 EOF 也直接返回。
+ */
 static void data_management_menu(Course *courses, int *courseCnt,
                                  Student *students, int *studentCnt)
 {
@@ -281,7 +309,10 @@ static void data_management_menu(Course *courses, int *courseCnt,
     }
 }
 
-/* 保存课程和学生数据，全部成功返回 1，否则返回 0。 */
+/*
+ * 保存课程和学生数据。两个文件都保存成功才返回 1，否则返回 0。
+ * 任何一个保存失败都会向调用方返回失败，让程序提示用户检查 data/ 目录。
+ */
 static int save_all_data(const Course *courses, int courseCnt,
                          const Student *students, int studentCnt)
 {
@@ -290,6 +321,14 @@ static int save_all_data(const Course *courses, int courseCnt,
     return 1;
 }
 
+/*
+ * main：程序主循环。
+ *
+ * 三组固定数组：
+ *   courses[]   课程池，最多 MAX_COURSES 门；
+ *   students[]  学生池，最多 MAX_STUDENTS 人；
+ *   waitlists[] 每门课对应的候补队列，与 courses[] 下标一一对应。
+ */
 int main(void)
 {
 #ifdef _WIN32
@@ -298,10 +337,12 @@ int main(void)
     SetConsoleCP(CP_UTF8);
 #endif
 
+    /* 所有数据都使用固定大小的数组，程序运行期间不进行动态扩容。 */
     Course courses[MAX_COURSES];
     Student students[MAX_STUDENTS];
     WaitList waitlists[MAX_COURSES];
     int courseCnt = 0, studentCnt = 0;
+    /* 记录两个 CSV 是否成功加载，EOF 自动保存时需要用到。 */
     int coursesLoaded = 0, studentsLoaded = 0;
 
     if (load_courses("data/courses.csv", courses, &courseCnt) != OK) {
@@ -315,7 +356,10 @@ int main(void)
         studentsLoaded = 1;
     }
 
-    /* 按 chosen 重算 enrolled（load_* 不做这一步） */
+    /*
+     * 学生文件里的 chosen 才是“选了哪些课”的原始记录，
+     * 课程文件里的 enrolled 只是统计值，所以这里从 chosen 重新累加。
+     */
     for (int i = 0; i < courseCnt; i++) courses[i].enrolled = 0;
     for (int i = 0; i < studentCnt; i++) {
         for (int j = 0; j < students[i].chosenCnt; j++) {
@@ -324,6 +368,10 @@ int main(void)
         }
     }
 
+    /*
+     * 候补队列也按 MAX_COURSES 全部初始化。
+     * 以后运行期新增课程时，新课程直接使用它对应的空候补队列槽位。
+     */
     for (int i = 0; i < MAX_COURSES; i++) waitlist_init(&waitlists[i]);
 
     /*
@@ -333,9 +381,11 @@ int main(void)
     srand((unsigned)time(nullptr));
 
     char line[128];
+    /* 是否在每次清屏后自动打印全部课程；它只是当前运行期间的界面状态。 */
     int showAllCourses = 0;
 
     while (1) {
+        /* 每一轮菜单都从清屏开始，避免上一轮输出越积越多。 */
         clear_screen();
         if (!coursesLoaded) printf("提示：读取 data/courses.csv 失败，课程为空。\n");
         if (!studentsLoaded) printf("提示：读取 data/students.csv 失败，学生为空。\n");
@@ -367,6 +417,7 @@ int main(void)
         }
 
         switch (choice) {
+        /* 1. 查看课程，并询问是否以后每次清屏后都自动显示全部课程。 */
         case 1:
             if (!showAllCourses) {
                 print_course_list(courses, courseCnt);
@@ -389,6 +440,7 @@ int main(void)
             pause_enter();
             break;
 
+        /* 2. 学生选课：真正逻辑在 lottery.cpp 的 enroll_course。 */
         case 2: {
             char sid[MAX_SID];
             printf("请输入学号: ");
@@ -411,6 +463,7 @@ int main(void)
             break;
         }
 
+        /* 3. 学生退课：真正逻辑在 lottery.cpp 的 drop_course。 */
         case 3: {
             char sid[MAX_SID];
             printf("请输入学号: ");
@@ -428,6 +481,7 @@ int main(void)
             break;
         }
 
+        /* 4. 查看个人课表。 */
         case 4: {
             char sid[MAX_SID];
             printf("请输入学号: ");
@@ -439,6 +493,11 @@ int main(void)
             break;
         }
 
+        /*
+         * 5. 查询某门课的候补队列。
+         * 大顶堆数组的顺序不等于优先级顺序，所以先复制一份，再不断弹出堆顶，
+         * 这样既能按优先级从高到低显示，也不会破坏原来的候补队列。
+         */
         case 5: {
             printf("请输入课程号: ");
             if (!read_line(line, sizeof(line))) break;
@@ -463,6 +522,7 @@ int main(void)
             break;
         }
 
+        /* 6. 统一抽签：按 seed 重建候补优先级和堆，再按优先级递补。 */
         case 6: {
             printf("请输入随机种子（直接回车 = 1）: ");
             if (!read_line(line, sizeof(line))) break;
@@ -473,6 +533,7 @@ int main(void)
             break;
         }
 
+        /* 7. 统计报表：分别调用 report 模块的三个函数。 */
         case 7:
             report_summary(courses, courseCnt, students, studentCnt);
             report_top_courses(courses, courseCnt, 10);
@@ -480,10 +541,12 @@ int main(void)
             pause_enter();
             break;
 
+        /* 8. 进入数据管理二级菜单：添加课程/学生、调整课程容量。 */
         case 8:
             data_management_menu(courses, &courseCnt, students, &studentCnt);
             break;
 
+        /* 0. 正常保存并退出。 */
         case 0:
             if (!save_all_data(courses, courseCnt, students, studentCnt)) {
                 printf("保存失败，请检查 data/ 目录是否可写。\n");
