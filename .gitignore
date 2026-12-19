@@ -2,6 +2,7 @@
 .AppleDouble
 .LSOverride
 ._*
+~$*
 
 # 编译产物
 *.o
