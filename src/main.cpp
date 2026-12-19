@@ -37,6 +37,209 @@ static void pause_enter(void)
     read_line(b, sizeof(b));
 }
 
+/*
+ * 清屏：Windows 控制台使用 cls，其它终端使用 ANSI 控制序列。
+ * 这样同一份源代码可以在 macOS / Linux / Windows 上编译运行。
+ */
+static void clear_screen(void)
+{
+#ifdef _WIN32
+    system("cls");
+#else
+    printf("\033[2J\033[H");
+    fflush(stdout);
+#endif
+}
+
+/*
+ * 读取一个整数，必须完整占一行且在 [minValue, maxValue] 内。
+ * 输入不合法时重新提示；遇到 EOF 返回 0。
+ */
+static int prompt_int(const char *prompt, int minValue, int maxValue, int *out)
+{
+    char buf[128];
+    while (1) {
+        printf("%s", prompt);
+        fflush(stdout);
+        if (!read_line(buf, sizeof(buf))) return 0;
+
+        char *end = nullptr;
+        long value = strtol(buf, &end, 10);
+        while (*end == ' ' || *end == '\t') end++;
+        if (end == buf || *end != '\0') {
+            printf("输入无效，请重新输入。\n");
+            continue;
+        }
+        if (value < minValue || value > maxValue) {
+            printf("请输入 %d~%d 之间的整数。\n", minValue, maxValue);
+            continue;
+        }
+        *out = (int)value;
+        return 1;
+    }
+}
+
+/* 读取一段非空文本；不允许英文逗号（避免破坏 CSV 格式）。 */
+static int prompt_text(const char *prompt, char *out, int outSize)
+{
+    char buf[256];
+    while (1) {
+        printf("%s", prompt);
+        fflush(stdout);
+        if (!read_line(buf, sizeof(buf))) return 0;
+
+        size_t len = strlen(buf);
+        if (len == 0) {
+            printf("内容不能为空，请重新输入。\n");
+            continue;
+        }
+        if (len >= (size_t)outSize) {
+            printf("内容过长（最多 %d 字节），请重新输入。\n", outSize - 1);
+            continue;
+        }
+        if (strchr(buf, ',') != NULL) {
+            printf("不能包含英文逗号，请重新输入。\n");
+            continue;
+        }
+        memcpy(out, buf, len + 1);
+        return 1;
+    }
+}
+
+/* 读取一个时间段，格式为“星期:开始-结束”，例如 1:1-2。 */
+static int prompt_slot(const char *prompt, TimeSlot *slot)
+{
+    char buf[128];
+    while (1) {
+        printf("%s", prompt);
+        fflush(stdout);
+        if (!read_line(buf, sizeof(buf))) return 0;
+
+        int d = 0, s = 0, e = 0, pos = 0;
+        if (sscanf(buf, "%d:%d-%d%n", &d, &s, &e, &pos) != 3) {
+            printf("格式错误，请输入如 1:1-2（星期:开始-结束）。\n");
+            continue;
+        }
+        while (buf[pos] == ' ' || buf[pos] == '\t') pos++;
+        if (buf[pos] != '\0' || d < 1 || d > 7 || s < 1 || s > 12 ||
+            e < 1 || e > 12 || s > e) {
+            printf("时间段非法，请输入如 1:1-2（星期 1..7，节次 1..12，开始不大于结束）。\n");
+            continue;
+        }
+        slot->day = d;
+        slot->start = s;
+        slot->end = e;
+        return 1;
+    }
+}
+
+/* 数据管理二级菜单：添加课程。返回 0 表示遇到 EOF。 */
+static int add_course_from_input(Course *courses, int *courseCnt)
+{
+    if (*courseCnt >= MAX_COURSES) {
+        printf("课程数量已达上限（%d），无法继续添加。\n", MAX_COURSES);
+        return 1;
+    }
+
+    Course c;
+    memset(&c, 0, sizeof(c));
+    printf("新增课程：\n");
+    if (!prompt_int("课程号: ", 1, 999999, &c.id)) return 0;
+    if (!prompt_text("课程名（不能含英文逗号）: ", c.name, MAX_NAME)) return 0;
+    if (!prompt_int("学分: ", 1, 20, &c.credit)) return 0;
+    if (!prompt_int("容量: ", 0, 999999, &c.capacity)) return 0;
+    if (!prompt_int("时间段数量（0~4）: ", 0, MAX_SLOTS, &c.slotCnt)) return 0;
+    for (int i = 0; i < c.slotCnt; i++) {
+        char prompt[160];
+        snprintf(prompt, sizeof(prompt),
+                 "第 %d 个时间段（星期:开始-结束，如 1:1-2）: ", i + 1);
+        if (!prompt_slot(prompt, &c.slots[i])) return 0;
+    }
+    if (!prompt_int("先修课数量（0~8）: ", 0, MAX_PREREQ, &c.prereqCnt)) return 0;
+    for (int i = 0; i < c.prereqCnt; i++) {
+        char prompt[160];
+        snprintf(prompt, sizeof(prompt), "第 %d 个先修课的课程号: ", i + 1);
+        if (!prompt_int(prompt, 1, 999999, &c.prereq[i])) return 0;
+    }
+
+    int r = add_course(courses, courseCnt, &c);
+    if (r == OK) printf("课程添加成功。\n");
+    else if (r == ERR_DUPLICATE) printf("课程号已存在，添加失败。\n");
+    else if (r == ERR_NOT_FOUND) printf("先修课不存在，添加失败。\n");
+    else if (r == ERR_FULL) printf("课程数量已达上限，添加失败。\n");
+    else if (r == ERR_INVALID) printf("课程信息不合法，添加失败。\n");
+    else printf("添加课程失败（错误码 %d）。\n", r);
+    return 1;
+}
+
+/* 数据管理二级菜单：添加学生（初始未选课）。返回 0 表示遇到 EOF。 */
+static int add_student_from_input(Student *students, int *studentCnt)
+{
+    if (*studentCnt >= MAX_STUDENTS) {
+        printf("学生数量已达上限（%d），无法继续添加。\n", MAX_STUDENTS);
+        return 1;
+    }
+
+    Student s;
+    memset(&s, 0, sizeof(s));
+    printf("新增学生（初始未选课）：\n");
+    if (!prompt_text("学号: ", s.sid, MAX_SID)) return 0;
+    if (!prompt_text("姓名（不能含英文逗号）: ", s.name, MAX_NAME)) return 0;
+    if (!prompt_int("年级（如 2026）: ", 1, 9999, &s.grade)) return 0;
+
+    int r = add_student(students, studentCnt, &s);
+    if (r == OK) printf("学生添加成功。\n");
+    else if (r == ERR_DUPLICATE) printf("学号已存在，添加失败。\n");
+    else if (r == ERR_FULL) printf("学生数量已达上限，添加失败。\n");
+    else if (r == ERR_INVALID) printf("学生信息不合法，添加失败。\n");
+    else printf("添加学生失败（错误码 %d）。\n", r);
+    return 1;
+}
+
+/* 数据管理二级菜单 */
+static void data_management_menu(Course *courses, int *courseCnt,
+                                 Student *students, int *studentCnt)
+{
+    char line[128];
+    while (1) {
+        clear_screen();
+        printf("========= 数据管理 =========\n");
+        printf(" 1. 添加课程\n");
+        printf(" 2. 添加学生\n");
+        printf(" 0. 返回主菜单\n");
+        printf("当前：%d 门课程，%d 名学生\n", *courseCnt, *studentCnt);
+        printf("请选择: ");
+        fflush(stdout);
+
+        if (!read_line(line, sizeof(line))) return;
+        if (line[0] == '\0') continue;
+
+        int choice;
+        if (sscanf(line, "%d", &choice) != 1) {
+            printf("输入无效，请输入 0~2 之间的数字。\n");
+            pause_enter();
+            continue;
+        }
+
+        switch (choice) {
+        case 1:
+            if (!add_course_from_input(courses, courseCnt)) return;
+            pause_enter();
+            break;
+        case 2:
+            if (!add_student_from_input(students, studentCnt)) return;
+            pause_enter();
+            break;
+        case 0:
+            return;
+        default:
+            printf("没有这个选项。\n");
+            pause_enter();
+            break;
+        }
+    }
+}
+
 /* 保存课程和学生数据，全部成功返回 1，否则返回 0。 */
 static int save_all_data(const Course *courses, int courseCnt,
                          const Student *students, int studentCnt)
@@ -55,13 +258,11 @@ int main(void)
     int coursesLoaded = 0, studentsLoaded = 0;
 
     if (load_courses("data/courses.csv", courses, &courseCnt) != OK) {
-        printf("提示：读取 data/courses.csv 失败，课程为空。\n");
         courseCnt = 0;
     } else {
         coursesLoaded = 1;
     }
     if (load_students("data/students.csv", students, &studentCnt) != OK) {
-        printf("提示：读取 data/students.csv 失败，学生为空。\n");
         studentCnt = 0;
     } else {
         studentsLoaded = 1;
@@ -85,17 +286,26 @@ int main(void)
     srand((unsigned)time(nullptr));
 
     char line[128];
+    int showAllCourses = 0;
 
     while (1) {
-        printf("\n========= 高校选课调度系统 =========\n");
-        printf(" 1. 查看全部课程\n");
+        clear_screen();
+        if (!coursesLoaded) printf("提示：读取 data/courses.csv 失败，课程为空。\n");
+        if (!studentsLoaded) printf("提示：读取 data/students.csv 失败，学生为空。\n");
+        printf("========= 高校选课调度系统 =========\n");
+        printf(" 1. 查看全部课程（自动显示：%s）\n", showAllCourses ? "开" : "关");
         printf(" 2. 学生选课\n");
         printf(" 3. 学生退课\n");
         printf(" 4. 查看个人课表\n");
         printf(" 5. 查询课程候补\n");
         printf(" 6. 运行统一抽签\n");
         printf(" 7. 统计报表\n");
+        printf(" 8. 数据管理（新增课程/学生）\n");
         printf(" 0. 保存并退出\n");
+        if (showAllCourses) {
+            printf("\n");
+            print_course_list(courses, courseCnt);
+        }
         printf("请选择: ");
         fflush(stdout);
 
@@ -104,13 +314,31 @@ int main(void)
 
         int choice;
         if (sscanf(line, "%d", &choice) != 1) {
-            printf("输入无效，请输入 0~7 之间的数字。\n");
+            printf("输入无效，请输入 0~8 之间的数字。\n");
+            pause_enter();
             continue;
         }
 
         switch (choice) {
         case 1:
-            print_course_list(courses, courseCnt);
+            if (!showAllCourses) {
+                print_course_list(courses, courseCnt);
+            } else {
+                printf("全部课程已显示在上方。\n");
+            }
+            printf("\n是否每次清屏后都自动显示全部课程？"
+                   "（y=开启，n=关闭，直接回车保持当前[%s]）: ",
+                   showAllCourses ? "开" : "关");
+            fflush(stdout);
+            if (read_line(line, sizeof(line))) {
+                if (line[0] == 'y' || line[0] == 'Y') {
+                    showAllCourses = 1;
+                    printf("已开启自动显示。\n");
+                } else if (line[0] == 'n' || line[0] == 'N') {
+                    showAllCourses = 0;
+                    printf("已关闭自动显示。\n");
+                }
+            }
             pause_enter();
             break;
 
@@ -205,6 +433,10 @@ int main(void)
             pause_enter();
             break;
 
+        case 8:
+            data_management_menu(courses, &courseCnt, students, &studentCnt);
+            break;
+
         case 0:
             if (!save_all_data(courses, courseCnt, students, studentCnt)) {
                 printf("保存失败，请检查 data/ 目录是否可写。\n");
@@ -214,7 +446,8 @@ int main(void)
             return 0;
 
         default:
-            printf("没有这个选项。\n");
+            printf("没有这个选项，请输入 0~8。\n");
+            pause_enter();
             break;
         }
     }

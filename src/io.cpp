@@ -3,6 +3,7 @@
 #include <cstdlib>
 #include <cctype>
 #include "io.h"
+#include "course.h"
 
 /* 去掉行首尾的空白和 \r\n */
 static void trim(char *s)
@@ -204,5 +205,72 @@ int save_students(const char *path, const Student *students, int studentCnt)
     }
 
     fclose(fp);
+    return OK;
+}
+
+/* 字符串必须非空、已正确结尾且不能含 CSV 分隔符 */
+static int valid_text(const char *s, int maxLen)
+{
+    if (!s || s[0] == '\0') return 0;
+    if (memchr(s, '\0', (size_t)maxLen) == NULL) return 0;
+    if (strchr(s, ',') != NULL) return 0;
+    return 1;
+}
+
+/* ---------- 新增课程 ---------- */
+int add_course(Course *courses, int *courseCnt, const Course *newCourse)
+{
+    if (!courses || !courseCnt || !newCourse) return ERR_INVALID;
+    if (*courseCnt < 0) return ERR_INVALID;
+    if (*courseCnt >= MAX_COURSES) return ERR_FULL;
+
+    if (newCourse->id <= 0) return ERR_INVALID;
+    if (!valid_text(newCourse->name, MAX_NAME)) return ERR_INVALID;
+    if (newCourse->credit <= 0 || newCourse->capacity < 0) return ERR_INVALID;
+    if (newCourse->slotCnt < 0 || newCourse->slotCnt > MAX_SLOTS) return ERR_INVALID;
+
+    for (int i = 0; i < newCourse->slotCnt; i++) {
+        const TimeSlot &t = newCourse->slots[i];
+        if (t.day < 1 || t.day > 7 || t.start < 1 || t.end > 12 || t.start > t.end)
+            return ERR_INVALID;
+    }
+
+    if (newCourse->prereqCnt < 0 || newCourse->prereqCnt > MAX_PREREQ) return ERR_INVALID;
+    if (course_find(courses, *courseCnt, newCourse->id) >= 0) return ERR_DUPLICATE;
+
+    for (int i = 0; i < newCourse->prereqCnt; i++) {
+        int pid = newCourse->prereq[i];
+        if (pid <= 0 || pid == newCourse->id) return ERR_INVALID;
+        for (int j = 0; j < i; j++)
+            if (newCourse->prereq[j] == pid) return ERR_INVALID;
+        if (course_find(courses, *courseCnt, pid) < 0) return ERR_NOT_FOUND;
+    }
+
+    Course c = *newCourse;
+    c.enrolled = 0;
+    courses[*courseCnt] = c;
+    (*courseCnt)++;
+    return OK;
+}
+
+/* ---------- 新增学生（初始未选课） ---------- */
+int add_student(Student *students, int *studentCnt, const Student *newStudent)
+{
+    if (!students || !studentCnt || !newStudent) return ERR_INVALID;
+    if (*studentCnt < 0) return ERR_INVALID;
+    if (*studentCnt >= MAX_STUDENTS) return ERR_FULL;
+
+    if (!valid_text(newStudent->sid, MAX_SID)) return ERR_INVALID;
+    if (!valid_text(newStudent->name, MAX_NAME)) return ERR_INVALID;
+    if (newStudent->grade <= 0) return ERR_INVALID;
+    if (newStudent->chosenCnt != 0) return ERR_INVALID;
+    if (student_find(students, *studentCnt, newStudent->sid) >= 0)
+        return ERR_DUPLICATE;
+
+    Student s = *newStudent;
+    s.chosenCnt = 0;
+    for (int i = 0; i < MAX_CHOSEN; i++) s.chosen[i] = 0;
+    students[*studentCnt] = s;
+    (*studentCnt)++;
     return OK;
 }
