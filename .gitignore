@@ -9,10 +9,6 @@
 ds_course
 tmp/
 
-# Dev-C++ 生成的构建文件
-*.exe
-Makefile.win
-
 # Windows 绿色版发布包（本地生成）
 release/
 

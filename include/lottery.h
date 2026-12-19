@@ -29,7 +29,7 @@ int waitlist_push(WaitList *w, const char *sid, int priority);
  * 返回：
  *   OK           成功，学号写入 sidOut
  *   ERR_NOT_FOUND 队列为空
- *   ERR_INVALID   w/sidOut 为 NULL 或堆数据非法
+ *   ERR_INVALID   w/sidOut 为 nullptr 或堆数据非法
  */
 int waitlist_pop(WaitList *w, char *sidOut);
 

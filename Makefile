@@ -4,8 +4,6 @@
 #   make clean  删除 tmp/ 中间产物和 ds_course。
 #
 # 对象文件（.o）和头文件依赖文件（.d）都放在 tmp/，保持 src/ 目录干净。
-# 这份 Makefile 供 macOS/Linux 的 make 使用；Dev-C++ 不使用它，而是使用项目根目录的
-# ds_course.dev 工程文件（源码本身只用 C++98 兼容写法）。
 
 # 编译器和 C++17 编译选项：开启常用警告，并使用 include/ 作为头文件目录。
 CXX      = g++

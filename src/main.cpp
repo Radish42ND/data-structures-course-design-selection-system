@@ -81,11 +81,10 @@ static int prompt_int(const char *prompt, int minValue, int maxValue, int *out)
         if (!read_line(buf, sizeof(buf))) return 0;
 
         /*
-         * NULL 是空指针常量（C++98 和 C 都可用）；这里用旧式写法是为了兼容
-         * Dev-C++ 自带的老编译器。strtol 会把 "123" 转成 123，并让 end
-         * 指向数字后面的位置。
+         * nullptr 是 C++ 的空指针字面量，相当于 C 语言里的 NULL。
+         * strtol 会把 "123" 转成 123，并让 end 指向数字后面的位置。
          */
-        char *end = NULL;
+        char *end = nullptr;
         long value = strtol(buf, &end, 10);
         while (*end == ' ' || *end == '\t') end++;
         if (end == buf || *end != '\0') {
@@ -379,8 +378,7 @@ int main(void)
      * 让选课阶段使用的默认优先级在每次运行中不同。
      * lottery_run 会用自己的 seed 再调用 srand，所以抽签结果仍可复现。
      */
-    /* NULL 等价于 C++11 的 nullptr，但旧编译器也能识别。 */
-    srand((unsigned)time(NULL));
+    srand((unsigned)time(nullptr));
 
     char line[128];
     /* 是否在每次清屏后自动打印全部课程；它只是当前运行期间的界面状态。 */
