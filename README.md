@@ -1,7 +1,7 @@
 # 基于区间树与优先队列的高校选课调度系统
 
 数据结构课程设计（选课系统）  
-语言标准：C++17（g++）  
+语言标准：C++17（g++），源码同时兼容 C++98 子集，可用 Dev-C++ 编译
 约束：不使用第三方库，不使用 STL；输入输出使用 C 标准库。
 
 本项目实现一个命令行选课系统，支持课程/学生数据的 CSV 加载与保存、主菜单清屏与自动显示课程列表、运行期数据管理、选课、退课、个人课表查询、时间冲突检测、先修课校验、候补队列、统一抽签和统计报表。
@@ -41,6 +41,7 @@
 │   └── students.csv
 ├── tmp/               编译中间产物（自动生成，不纳入 Git）
 ├── Makefile
+├── ds_course.dev      Dev-C++ 工程文件（旧编译器/旧电脑）
 ├── README.md
 └── 使用说明.txt       Windows 绿色版快速说明
 ```
@@ -64,6 +65,30 @@ make clean
 
 > 程序使用相对路径读取 `data/courses.csv` 和 `data/students.csv`，请在项目根目录下运行 `./ds_course`。
 
+## Dev-C++ 编译（旧电脑）
+
+如果学校电脑只能用 Dev-C++，**不需要修改上面的 Makefile**：Dev-C++ 不使用它，而是使用项目根目录的 `ds_course.dev`。
+
+操作步骤：
+
+1. 用 Dev-C++ 打开项目根目录里的 `ds_course.dev`（文件 → 打开项目）；
+2. 在 Project Options → General 确认项目类型是 Console Application；
+3. 选择本机已安装的 TDM-GCC 编译器（32 位系统选 32 位编译器），按 F11（编译并运行），或者在“运行”菜单里选择编译运行；
+4. 可执行文件默认生成在项目根目录的 `ds_course.exe`。
+
+工程文件已经做了两件事：
+
+- 把 `src` 下所有 `.cpp` 加入工程；
+- 把 `include` 目录加入头文件搜索路径（Project Options → Directories → Include Directories 中也能看到）。
+
+源码已经改成只使用 C++98 兼容写法：不再使用 `nullptr` 等 C++11/17 特性，不使用 STL，因此 Dev-C++ 5.11（TDM-GCC 4.9.2）以及更老的 MinGW 编译器也能编译。Makefile 仍保留给 macOS/Linux 的 `make` 使用，两者互不影响。
+
+如果 `.dev` 工程打不开，可以在 Dev-C++ 里新建 Console Application 项目，手动把 `src/*.cpp` 全部加入工程，并在 Project Options → Directories → Include Directories 中加入 `include`。源码文件是 UTF-8 编码；如果 Dev-C++ 编辑器显示中文乱码，请在“工具 → 编辑器选项”里把编码设置为 UTF-8，不要另存成 ANSI/GBK。
+
+注意：程序运行时仍然需要 `data/` 目录，请在项目根目录启动生成的 `ds_course.exe`。Dev-C++ 自动生成的 `Makefile.win`、`*.exe` 和 `*.o` 已加入 `.gitignore`。
+
+如果需要把工程拷到学校电脑，可直接使用发布目录中的 `选课系统-DevC++源码版.zip`，里面包含 `ds_course.dev`、全部源码、头文件、演示数据和说明文件。
+
 ## Windows 绿色版
 
 发布包 `选课系统-Windows-绿色版.zip` 包含：
@@ -76,6 +101,8 @@ make clean
 - `LICENSE`：MIT 许可证
 
 解压后双击“启动选课系统.bat”即可运行；不要只移动 `ds_course.exe`，程序会从同目录的 `data/` 读取数据。包内数据可以直接修改，想恢复初始状态时重新解压一次即可。
+
+> 这个绿色版按 Windows 10/11 64 位打包。如果学校电脑更老，建议用 Dev-C++ 打开源码工程 `ds_course.dev`，按本机编译器重新编译出适合该机器的 exe。
 
 ## 数据文件格式
 
