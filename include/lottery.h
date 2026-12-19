@@ -86,6 +86,7 @@ int enroll_course(Course *courses, int courseCnt,
  * 从学生的 chosen 中删除 courseId，并把该课程的 enrolled 减 1；
  * 如果该课程有候补记录，则弹出优先级最高者自动递补：
  * 候补学生的 chosen 增加该课程、enrolled 加回 1。
+ * 递补前会重新检查时间冲突和先修课；不合格的候补记录会被跳过并丢弃。
  *
  * 返回：
  *   OK             退课成功（必要时已经自动递补）
@@ -106,7 +107,8 @@ int drop_course(Course *courses, int courseCnt,
  *   3. 反复弹出堆顶学生并递补，直到课程满员或候补队列为空。
  *
  * 同一初始数据和同一 seed 会得到同样的抽签结果；seed 不同会重新洗排名。
- * 未递补者仍留在候补堆中。该函数没有返回值，参数非法时直接不执行。
+ * 因名额不足未递补者仍留在候补堆中；因冲突/先修课不合格被跳过的记录会被丢弃。
+ * 该函数没有返回值，参数非法时直接不执行。
  */
 void lottery_run(Course *courses, int courseCnt,
                  Student *students, int studentCnt,

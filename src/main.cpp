@@ -1,6 +1,7 @@
 #include <cstdio>
 #include <cstring>
 #include <cstdlib>
+#include <ctime>
 #include "data.h"
 #include "io.h"
 #include "course.h"
@@ -8,11 +9,20 @@
 #include "lottery.h"
 #include "report.h"
 
-/* 读一行（去掉 \r\n），失败返回 0 */
+/*
+ * 读一行（去掉 \r\n），失败返回 0。
+ * 如果输入超过缓冲区长度，丢弃这一行剩余部分，避免残留字符影响下一次读取。
+ */
 static int read_line(char *buf, int size)
 {
     if (!fgets(buf, size, stdin)) return 0;
+
     size_t n = strlen(buf);
+    if (n > 0 && buf[n - 1] != '\n') {
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF) { }
+    }
+
     while (n > 0 && (buf[n - 1] == '\n' || buf[n - 1] == '\r'))
         buf[--n] = '\0';
     return 1;
@@ -27,20 +37,34 @@ static void pause_enter(void)
     read_line(b, sizeof(b));
 }
 
+/* 保存课程和学生数据，全部成功返回 1，否则返回 0。 */
+static int save_all_data(const Course *courses, int courseCnt,
+                         const Student *students, int studentCnt)
+{
+    if (save_courses("data/courses.csv", courses, courseCnt) != OK) return 0;
+    if (save_students("data/students.csv", students, studentCnt) != OK) return 0;
+    return 1;
+}
+
 int main(void)
 {
     Course courses[MAX_COURSES];
     Student students[MAX_STUDENTS];
     WaitList waitlists[MAX_COURSES];
     int courseCnt = 0, studentCnt = 0;
+    int coursesLoaded = 0, studentsLoaded = 0;
 
     if (load_courses("data/courses.csv", courses, &courseCnt) != OK) {
         printf("提示：读取 data/courses.csv 失败，课程为空。\n");
         courseCnt = 0;
+    } else {
+        coursesLoaded = 1;
     }
     if (load_students("data/students.csv", students, &studentCnt) != OK) {
         printf("提示：读取 data/students.csv 失败，学生为空。\n");
         studentCnt = 0;
+    } else {
+        studentsLoaded = 1;
     }
 
     /* 按 chosen 重算 enrolled（load_* 不做这一步） */
@@ -53,6 +77,12 @@ int main(void)
     }
 
     for (int i = 0; i < MAX_COURSES; i++) waitlist_init(&waitlists[i]);
+
+    /*
+     * 让选课阶段使用的默认优先级在每次运行中不同。
+     * lottery_run 会用自己的 seed 再调用 srand，所以抽签结果仍可复现。
+     */
+    srand((unsigned)time(nullptr));
 
     char line[128];
 
@@ -142,11 +172,17 @@ int main(void)
             if (idx < 0) {
                 printf("找不到该课程。\n");
             } else {
-                printf("课程 %d %s 候补 %d 人：\n",
+                printf("课程 %d %s 候补 %d 人（按优先级从高到低）：\n",
                        courses[idx].id, courses[idx].name, waitlists[idx].size);
-                for (int j = 0; j < waitlists[idx].size; j++)
+
+                /* 堆数组不是按优先级排序的，拷贝一份再逐个弹出堆顶显示。 */
+                WaitList temp = waitlists[idx];
+                char ignored[MAX_SID];
+                while (temp.size > 0) {
                     printf("  %s（优先级 %d）\n",
-                           waitlists[idx].a[j].sid, waitlists[idx].a[j].priority);
+                           temp.a[0].sid, temp.a[0].priority);
+                    if (waitlist_pop(&temp, ignored) != OK) break;
+                }
             }
             pause_enter();
             break;
@@ -170,8 +206,10 @@ int main(void)
             break;
 
         case 0:
-            save_courses("data/courses.csv", courses, courseCnt);
-            save_students("data/students.csv", students, studentCnt);
+            if (!save_all_data(courses, courseCnt, students, studentCnt)) {
+                printf("保存失败，请检查 data/ 目录是否可写。\n");
+                return 1;
+            }
             printf("已保存，退出。\n");
             return 0;
 
@@ -179,6 +217,20 @@ int main(void)
             printf("没有这个选项。\n");
             break;
         }
+    }
+
+    /*
+     * 输入结束（例如 Ctrl+D / 管道输入结束）时自动保存。
+     * 只有课程、学生两份数据都成功加载时才保存，避免把读取失败的文件覆盖成空文件。
+     */
+    if (coursesLoaded && studentsLoaded) {
+        if (!save_all_data(courses, courseCnt, students, studentCnt)) {
+            printf("保存失败，请检查 data/ 目录是否可写。\n");
+            return 1;
+        }
+        printf("\n输入结束，已自动保存并退出。\n");
+    } else {
+        printf("\n输入结束，数据未完整加载，未自动保存。\n");
     }
 
     return 0;

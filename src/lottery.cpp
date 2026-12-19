@@ -253,15 +253,15 @@ int waitlist_remove(WaitList *w, const char *sid)
  * 返回 1 表示成功递补了一人，返回 0 表示没有可递补的人
  * （候补为空、候补记录对应不到学生、学生课表已满、重复选课等）。
  *
- * 说明：按 Word 第 5.4 节的语义，候选人在进入候补队列时已经通过了
- * 重复选课、时间冲突和先修课检查，所以递补时不再重新执行这些检查。
- * 如果候补记录本身失效（例如学号在数据文件中被删掉），会丢弃该条记录，
- * 继续尝试下一条，避免卡在同一名无效学生上。
+ * 递补时重新检查时间冲突和先修课：学生等待期间可能又选了其他课程，
+ * 或退掉了先修课，只依赖入队时的检查会产生冲突课表。
+ * 不合格的候补记录会被丢弃，继续尝试下一条，避免卡在同一名学生上。
  */
-static int promote_one(Course *course, Student *students, int studentCnt,
+static int promote_one(Course *courses, int courseCnt,
+                       Course *course, Student *students, int studentCnt,
                        WaitList *waitlist)
 {
-    if (!course || !students || !waitlist) return 0;
+    if (!courses || !course || !students || !waitlist || courseCnt < 0) return 0;
     if (course->enrolled >= course->capacity) return 0;
 
     while (waitlist->size > 0) {
@@ -274,6 +274,13 @@ static int promote_one(Course *course, Student *students, int studentCnt,
         Student *s = &students[si];
         if (s->chosenCnt < 0 || s->chosenCnt >= MAX_CHOSEN) continue;
         if (student_has_course(s, course->id)) continue;
+
+        /*
+         * 入队时合格不代表现在仍然合格：等待期间学生可能已经选了
+         * 与当前课程冲突的课，也可能退掉了先修课。这里重新检查。
+         */
+        if (student_conflict(courses, courseCnt, s, course->id) != 0) continue;
+        if (prereq_check(courses, courseCnt, s, course->id) != 1) continue;
 
         s->chosen[s->chosenCnt] = course->id;
         s->chosenCnt++;
@@ -398,7 +405,7 @@ int drop_course(Course *courses, int courseCnt,
      * 并同时更新候补学生的 chosen 和课程的 enrolled。
      */
     if (wl->size > 0) {
-        promote_one(c, students, studentCnt, wl);
+        promote_one(courses, courseCnt, c, students, studentCnt, wl);
     }
 
     return OK;
@@ -452,7 +459,7 @@ void lottery_run(Course *courses, int courseCnt,
          * 而 waitlist_pop 每次都会维持堆性质。
          */
         while (c->enrolled < c->capacity && wl->size > 0) {
-            if (!promote_one(c, students, studentCnt, wl)) break;
+            if (!promote_one(courses, courseCnt, c, students, studentCnt, wl)) break;
         }
     }
 }
