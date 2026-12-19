@@ -9,3 +9,4 @@ ds_course
 
 # 本地 VS Code 任务配置
 .vscode/tasks.json
+.vscode/settings.json
