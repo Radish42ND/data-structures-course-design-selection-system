@@ -11,7 +11,7 @@ PrivateResource=
 ResourceIncludes=
 MakeIncludes=
 Compiler=
-CppCompiler=-Iinclude
+CppCompiler=-Iinclude -std=c++11
 Linker=
 IsCpp=1
 Icon=
