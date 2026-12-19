@@ -83,7 +83,7 @@ make clean
 
 源码已经改成只使用 C++98 兼容写法：不再使用 `nullptr` 等 C++11/17 特性，不使用 STL，因此 Dev-C++ 5.11（TDM-GCC 4.9.2）以及更老的 MinGW 编译器也能编译。Makefile 仍保留给 macOS/Linux 的 `make` 使用，两者互不影响。
 
-如果 `.dev` 工程打不开，可以在 Dev-C++ 里新建 Console Application 项目，手动把 `src/*.cpp` 全部加入工程，并在 Project Options → Directories → Include Directories 中加入 `include`。源码文件是 UTF-8 编码；如果 Dev-C++ 编辑器显示中文乱码，请在“工具 → 编辑器选项”里把编码设置为 UTF-8，不要另存成 ANSI/GBK。
+如果 `.dev` 工程打不开，可以在 Dev-C++ 里新建 Console Application 项目，手动把 `src/*.cpp` 全部加入工程，并在 Project Options → Directories → Include Directories 中加入 `include`。本分支（devc++支持版）的源码、头文件、测试与 data 数据文件均为 GBK（ANSI）编码，Dev-C++ 5.11 可直接正确显示中文注释。不要把文件另存成 UTF-8。编译参数已设为 -finput-charset=GBK -fexec-charset=GBK -DDS_GBK_CONSOLE：程序按 Windows 控制台默认的 GBK 编码输出，老电脑也不需要 chcp 65001。
 
 注意：程序运行时仍然需要 `data/` 目录，请在项目根目录启动生成的 `ds_course.exe`。Dev-C++ 自动生成的 `Makefile.win`、`*.exe` 和 `*.o` 已加入 `.gitignore`。
 

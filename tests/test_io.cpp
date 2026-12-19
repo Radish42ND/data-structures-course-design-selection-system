@@ -1,8 +1,8 @@
 /*
- * tests/test_io.cppï¼šio æ¨¡å—çš„æ‰‹åŠ¨æµ‹è¯•å°ç¨‹åºã€‚
+ * tests/test_io.cpp£ºio Ä£¿éµÄÊÖ¶¯²âÊÔĞ¡³ÌĞò¡£
  *
- * è¿è¡Œå‰éœ€è¦åœ¨é¡¹ç›®æ ¹ç›®å½•ä¸‹ï¼Œç›®å½•ä¸­è¦æœ‰ data/courses.csv å’Œ data/students.csvã€‚
- * è¿™ä¸ªç¨‹åºåªåŠ è½½å¹¶æ‰“å°è¯¾ç¨‹/å­¦ç”Ÿæ•°é‡ï¼Œä¸åšæ–­è¨€ï¼›ç”¨äºæ£€æŸ¥ CSV èƒ½å¦æ­£å¸¸è¯»å…¥ã€‚
+ * ÔËĞĞÇ°ĞèÒªÔÚÏîÄ¿¸ùÄ¿Â¼ÏÂ£¬Ä¿Â¼ÖĞÒªÓĞ data/courses.csv ºÍ data/students.csv¡£
+ * Õâ¸ö³ÌĞòÖ»¼ÓÔØ²¢´òÓ¡¿Î³Ì/Ñ§ÉúÊıÁ¿£¬²»×ö¶ÏÑÔ£»ÓÃÓÚ¼ì²é CSV ÄÜ·ñÕı³£¶ÁÈë¡£
  */
 #include <cstdio>
 #include "io.h"
@@ -10,21 +10,21 @@
 
 int main()
 {
-    /* ä½¿ç”¨å›ºå®šæ•°ç»„æ¥æ”¶åŠ è½½ç»“æœï¼Œæ•°é‡é€šè¿‡ int* è¾“å‡ºå‚æ•°å¸¦å›ã€‚ */
+    /* Ê¹ÓÃ¹Ì¶¨Êı×é½ÓÊÕ¼ÓÔØ½á¹û£¬ÊıÁ¿Í¨¹ı int* Êä³ö²ÎÊı´ø»Ø¡£ */
     Course courses[MAX_COURSES];
     Student students[MAX_STUDENTS];
     int cc = 0, sc = 0;
 
-    /* è¯»å–è¯¾ç¨‹ CSVï¼Œå¹¶æ‰“å°æ¯é—¨è¯¾çš„åŸºæœ¬ä¿¡æ¯å’Œæ—¶é—´æ®µæ•°é‡ã€‚ */
+    /* ¶ÁÈ¡¿Î³Ì CSV£¬²¢´òÓ¡Ã¿ÃÅ¿ÎµÄ»ù±¾ĞÅÏ¢ºÍÊ±¼ä¶ÎÊıÁ¿¡£ */
     printf("load_courses: %d\n", load_courses("data/courses.csv", courses, &cc));
-    printf("è¯¾ç¨‹æ•°: %d\n", cc);
+    printf("¿Î³ÌÊı: %d\n", cc);
     for (int i = 0; i < cc; i++)
         printf("  %d %s %d/%d slots=%d\n", courses[i].id, courses[i].name,
                courses[i].enrolled, courses[i].capacity, courses[i].slotCnt);
 
-    /* è¯»å–å­¦ç”Ÿ CSVï¼Œå¹¶æ‰“å°æ¯ä¸ªå­¦ç”Ÿçš„å­¦å·ã€å§“åã€å¹´çº§å’Œå·²é€‰è¯¾ç¨‹æ•°ã€‚ */
+    /* ¶ÁÈ¡Ñ§Éú CSV£¬²¢´òÓ¡Ã¿¸öÑ§ÉúµÄÑ§ºÅ¡¢ĞÕÃû¡¢Äê¼¶ºÍÒÑÑ¡¿Î³ÌÊı¡£ */
     printf("load_students: %d\n", load_students("data/students.csv", students, &sc));
-    printf("å­¦ç”Ÿæ•°: %d\n", sc);
+    printf("Ñ§ÉúÊı: %d\n", sc);
     for (int i = 0; i < sc; i++)
         printf("  %s %s grade=%d chosen=%d\n", students[i].sid, students[i].name,
                students[i].grade, students[i].chosenCnt);

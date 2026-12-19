@@ -1,16 +1,16 @@
 /*
- * main æ¨¡å—ï¼ˆæ¨¡å—è´Ÿè´£äººï¼šjokerï¼‰ï¼šç¨‹åºå…¥å£ã€ä¸»èœå•å’Œè¾“å…¥æ ¡éªŒã€‚
+ * main Ä£¿é£¨Ä£¿é¸ºÔğÈË£ºjoker£©£º³ÌĞòÈë¿Ú¡¢Ö÷²Ëµ¥ºÍÊäÈëĞ£Ñé¡£
  *
- * ç¨‹åºæµç¨‹ï¼š
- *   1. ä» data/courses.csvã€data/students.csv åŠ è½½æ•°æ®ï¼›
- *   2. æ ¹æ®æ¯ä¸ªå­¦ç”Ÿçš„ chosen é‡ç®—æ¯é—¨è¯¾çš„ enrolledï¼›
- *   3. åˆå§‹åŒ–æ‰€æœ‰å€™è¡¥é˜Ÿåˆ—ï¼›
- *   4. å¾ªç¯æ˜¾ç¤ºä¸»èœå•ï¼Œæ ¹æ®é€‰é¡¹è°ƒç”¨å„æ¨¡å—æ¥å£ï¼›
- *   5. é€€å‡ºæ—¶ä¿å­˜ CSVï¼›è¾“å…¥ç»“æŸï¼ˆEOFï¼‰æ—¶ä¹Ÿä¼šå°è¯•è‡ªåŠ¨ä¿å­˜ã€‚
+ * ³ÌĞòÁ÷³Ì£º
+ *   1. ´Ó data/courses.csv¡¢data/students.csv ¼ÓÔØÊı¾İ£»
+ *   2. ¸ù¾İÃ¿¸öÑ§ÉúµÄ chosen ÖØËãÃ¿ÃÅ¿ÎµÄ enrolled£»
+ *   3. ³õÊ¼»¯ËùÓĞºò²¹¶ÓÁĞ£»
+ *   4. Ñ­»·ÏÔÊ¾Ö÷²Ëµ¥£¬¸ù¾İÑ¡Ïîµ÷ÓÃ¸÷Ä£¿é½Ó¿Ú£»
+ *   5. ÍË³öÊ±±£´æ CSV£»ÊäÈë½áÊø£¨EOF£©Ê±Ò²»á³¢ÊÔ×Ô¶¯±£´æ¡£
  *
- * è¿™é‡Œçš„ ReadLine/prompt å‡½æ•°éƒ½åªæ˜¯â€œèœå•å±‚â€çš„è¾“å…¥è¾“å‡ºä»£ç ï¼Œ
- * çœŸæ­£çš„æ•°æ®ç»“æ„å’Œä¸šåŠ¡é€»è¾‘åœ¨ conflict.cppã€lottery.cppã€io.cpp ç­‰æ¨¡å—é‡Œã€‚
- * <cstdio> ç­‰ C++ å¤´æ–‡ä»¶ç­‰ä»·äº C è¯­è¨€çš„ <stdio.h> ç­‰ã€‚
+ * ÕâÀïµÄ ReadLine/prompt º¯Êı¶¼Ö»ÊÇ¡°²Ëµ¥²ã¡±µÄÊäÈëÊä³ö´úÂë£¬
+ * ÕæÕıµÄÊı¾İ½á¹¹ºÍÒµÎñÂß¼­ÔÚ conflict.cpp¡¢lottery.cpp¡¢io.cpp µÈÄ£¿éÀï¡£
+ * <cstdio> µÈ C++ Í·ÎÄ¼şµÈ¼ÛÓÚ C ÓïÑÔµÄ <stdio.h> µÈ¡£
  */
 #include <cstdio>
 #include <cstring>
@@ -27,8 +27,8 @@
 #include "report.h"
 
 /*
- * è¯»ä¸€è¡Œï¼ˆå»æ‰ \r\nï¼‰ï¼Œå¤±è´¥è¿”å› 0ã€‚
- * å¦‚æœè¾“å…¥è¶…è¿‡ç¼“å†²åŒºé•¿åº¦ï¼Œä¸¢å¼ƒè¿™ä¸€è¡Œå‰©ä½™éƒ¨åˆ†ï¼Œé¿å…æ®‹ç•™å­—ç¬¦å½±å“ä¸‹ä¸€æ¬¡è¯»å–ã€‚
+ * ¶ÁÒ»ĞĞ£¨È¥µô \r\n£©£¬Ê§°Ü·µ»Ø 0¡£
+ * Èç¹ûÊäÈë³¬¹ı»º³åÇø³¤¶È£¬¶ªÆúÕâÒ»ĞĞÊ£Óà²¿·Ö£¬±ÜÃâ²ĞÁô×Ö·ûÓ°ÏìÏÂÒ»´Î¶ÁÈ¡¡£
  */
 static int read_line(char *buf, int size)
 {
@@ -45,18 +45,18 @@ static int read_line(char *buf, int size)
     return 1;
 }
 
-/* æ‰“å°æç¤ºåç­‰å¾…ç”¨æˆ·æŒ‰å›è½¦ï¼Œè®©ç”¨æˆ·æœ‰æ—¶é—´çœ‹å®Œå½“å‰è¾“å‡ºã€‚ */
+/* ´òÓ¡ÌáÊ¾ºóµÈ´ıÓÃ»§°´»Ø³µ£¬ÈÃÓÃ»§ÓĞÊ±¼ä¿´Íêµ±Ç°Êä³ö¡£ */
 static void pause_enter(void)
 {
     char b[8];
-    printf("\næŒ‰å›è½¦ç»§ç»­...");
+    printf("\n°´»Ø³µ¼ÌĞø...");
     fflush(stdout);
     read_line(b, sizeof(b));
 }
 
 /*
- * æ¸…å±ï¼šWindows æ§åˆ¶å°ä½¿ç”¨ clsï¼Œå…¶å®ƒç»ˆç«¯ä½¿ç”¨ ANSI æ§åˆ¶åºåˆ—ã€‚
- * è¿™æ ·åŒä¸€ä»½æºä»£ç å¯ä»¥åœ¨ macOS / Linux / Windows ä¸Šç¼–è¯‘è¿è¡Œã€‚
+ * ÇåÆÁ£ºWindows ¿ØÖÆÌ¨Ê¹ÓÃ cls£¬ÆäËüÖÕ¶ËÊ¹ÓÃ ANSI ¿ØÖÆĞòÁĞ¡£
+ * ÕâÑùÍ¬Ò»·İÔ´´úÂë¿ÉÒÔÔÚ macOS / Linux / Windows ÉÏ±àÒëÔËĞĞ¡£
  */
 static void clear_screen(void)
 {
@@ -69,8 +69,8 @@ static void clear_screen(void)
 }
 
 /*
- * è¯»å–ä¸€ä¸ªæ•´æ•°ï¼Œå¿…é¡»å®Œæ•´å ä¸€è¡Œä¸”åœ¨ [minValue, maxValue] å†…ã€‚
- * è¾“å…¥ä¸åˆæ³•æ—¶é‡æ–°æç¤ºï¼›é‡åˆ° EOF è¿”å› 0ã€‚
+ * ¶ÁÈ¡Ò»¸öÕûÊı£¬±ØĞëÍêÕûÕ¼Ò»ĞĞÇÒÔÚ [minValue, maxValue] ÄÚ¡£
+ * ÊäÈë²»ºÏ·¨Ê±ÖØĞÂÌáÊ¾£»Óöµ½ EOF ·µ»Ø 0¡£
  */
 static int prompt_int(const char *prompt, int minValue, int maxValue, int *out)
 {
@@ -81,19 +81,19 @@ static int prompt_int(const char *prompt, int minValue, int maxValue, int *out)
         if (!read_line(buf, sizeof(buf))) return 0;
 
         /*
-         * NULL æ˜¯ç©ºæŒ‡é’ˆå¸¸é‡ï¼ˆC++98 å’Œ C éƒ½å¯ç”¨ï¼‰ï¼›è¿™é‡Œç”¨æ—§å¼å†™æ³•æ˜¯ä¸ºäº†å…¼å®¹
-         * Dev-C++ è‡ªå¸¦çš„è€ç¼–è¯‘å™¨ã€‚strtol ä¼šæŠŠ "123" è½¬æˆ 123ï¼Œå¹¶è®© end
-         * æŒ‡å‘æ•°å­—åé¢çš„ä½ç½®ã€‚
+         * NULL ÊÇ¿ÕÖ¸Õë³£Á¿£¨C++98 ºÍ C ¶¼¿ÉÓÃ£©£»ÕâÀïÓÃ¾ÉÊ½Ğ´·¨ÊÇÎªÁË¼æÈİ
+         * Dev-C++ ×Ô´øµÄÀÏ±àÒëÆ÷¡£strtol »á°Ñ "123" ×ª³É 123£¬²¢ÈÃ end
+         * Ö¸ÏòÊı×ÖºóÃæµÄÎ»ÖÃ¡£
          */
         char *end = NULL;
         long value = strtol(buf, &end, 10);
         while (*end == ' ' || *end == '\t') end++;
         if (end == buf || *end != '\0') {
-            printf("è¾“å…¥æ— æ•ˆï¼Œè¯·é‡æ–°è¾“å…¥ã€‚\n");
+            printf("ÊäÈëÎŞĞ§£¬ÇëÖØĞÂÊäÈë¡£\n");
             continue;
         }
         if (value < minValue || value > maxValue) {
-            printf("è¯·è¾“å…¥ %d~%d ä¹‹é—´çš„æ•´æ•°ã€‚\n", minValue, maxValue);
+            printf("ÇëÊäÈë %d~%d Ö®¼äµÄÕûÊı¡£\n", minValue, maxValue);
             continue;
         }
         *out = (int)value;
@@ -102,8 +102,8 @@ static int prompt_int(const char *prompt, int minValue, int maxValue, int *out)
 }
 
 /*
- * è¯»å–ä¸€æ®µéç©ºæ–‡æœ¬ï¼›ä¸å…è®¸è‹±æ–‡é€—å·ï¼ˆé¿å…ç ´å CSV æ ¼å¼ï¼‰ã€‚
- * è¿”å› 0 è¡¨ç¤ºé‡åˆ°è¾“å…¥ç»“æŸï¼ˆEOFï¼‰ï¼Œè¿”å› 1 è¡¨ç¤ºè¯»åˆ°åˆæ³•æ–‡æœ¬å¹¶å†™å…¥ outã€‚
+ * ¶ÁÈ¡Ò»¶Î·Ç¿ÕÎÄ±¾£»²»ÔÊĞíÓ¢ÎÄ¶ººÅ£¨±ÜÃâÆÆ»µ CSV ¸ñÊ½£©¡£
+ * ·µ»Ø 0 ±íÊ¾Óöµ½ÊäÈë½áÊø£¨EOF£©£¬·µ»Ø 1 ±íÊ¾¶Áµ½ºÏ·¨ÎÄ±¾²¢Ğ´Èë out¡£
  */
 static int prompt_text(const char *prompt, char *out, int outSize)
 {
@@ -115,15 +115,15 @@ static int prompt_text(const char *prompt, char *out, int outSize)
 
         size_t len = strlen(buf);
         if (len == 0) {
-            printf("å†…å®¹ä¸èƒ½ä¸ºç©ºï¼Œè¯·é‡æ–°è¾“å…¥ã€‚\n");
+            printf("ÄÚÈİ²»ÄÜÎª¿Õ£¬ÇëÖØĞÂÊäÈë¡£\n");
             continue;
         }
         if (len >= (size_t)outSize) {
-            printf("å†…å®¹è¿‡é•¿ï¼ˆæœ€å¤š %d å­—èŠ‚ï¼‰ï¼Œè¯·é‡æ–°è¾“å…¥ã€‚\n", outSize - 1);
+            printf("ÄÚÈİ¹ı³¤£¨×î¶à %d ×Ö½Ú£©£¬ÇëÖØĞÂÊäÈë¡£\n", outSize - 1);
             continue;
         }
         if (strchr(buf, ',') != NULL) {
-            printf("ä¸èƒ½åŒ…å«è‹±æ–‡é€—å·ï¼Œè¯·é‡æ–°è¾“å…¥ã€‚\n");
+            printf("²»ÄÜ°üº¬Ó¢ÎÄ¶ººÅ£¬ÇëÖØĞÂÊäÈë¡£\n");
             continue;
         }
         memcpy(out, buf, len + 1);
@@ -132,8 +132,8 @@ static int prompt_text(const char *prompt, char *out, int outSize)
 }
 
 /*
- * è¯»å–ä¸€ä¸ªæ—¶é—´æ®µï¼Œæ ¼å¼ä¸ºâ€œæ˜ŸæœŸ:å¼€å§‹-ç»“æŸâ€ï¼Œä¾‹å¦‚ 1:1-2ã€‚
- * sscanf ä¸­çš„ %n ä¼šæŠŠâ€œå·²ç»è¯»å–çš„å­—ç¬¦æ•°â€å†™è¿› posï¼Œç”¨æ¥æ£€æŸ¥è¡Œå°¾æ˜¯å¦è¿˜æœ‰å¤šä½™å­—ç¬¦ã€‚
+ * ¶ÁÈ¡Ò»¸öÊ±¼ä¶Î£¬¸ñÊ½Îª¡°ĞÇÆÚ:¿ªÊ¼-½áÊø¡±£¬ÀıÈç 1:1-2¡£
+ * sscanf ÖĞµÄ %n »á°Ñ¡°ÒÑ¾­¶ÁÈ¡µÄ×Ö·ûÊı¡±Ğ´½ø pos£¬ÓÃÀ´¼ì²éĞĞÎ²ÊÇ·ñ»¹ÓĞ¶àÓà×Ö·û¡£
  */
 static int prompt_slot(const char *prompt, TimeSlot *slot)
 {
@@ -145,13 +145,13 @@ static int prompt_slot(const char *prompt, TimeSlot *slot)
 
         int d = 0, s = 0, e = 0, pos = 0;
         if (sscanf(buf, "%d:%d-%d%n", &d, &s, &e, &pos) != 3) {
-            printf("æ ¼å¼é”™è¯¯ï¼Œè¯·è¾“å…¥å¦‚ 1:1-2ï¼ˆæ˜ŸæœŸ:å¼€å§‹-ç»“æŸï¼‰ã€‚\n");
+            printf("¸ñÊ½´íÎó£¬ÇëÊäÈëÈç 1:1-2£¨ĞÇÆÚ:¿ªÊ¼-½áÊø£©¡£\n");
             continue;
         }
         while (buf[pos] == ' ' || buf[pos] == '\t') pos++;
         if (buf[pos] != '\0' || d < 1 || d > 7 || s < 1 || s > 12 ||
             e < 1 || e > 12 || s > e) {
-            printf("æ—¶é—´æ®µéæ³•ï¼Œè¯·è¾“å…¥å¦‚ 1:1-2ï¼ˆæ˜ŸæœŸ 1..7ï¼ŒèŠ‚æ¬¡ 1..12ï¼Œå¼€å§‹ä¸å¤§äºç»“æŸï¼‰ã€‚\n");
+            printf("Ê±¼ä¶Î·Ç·¨£¬ÇëÊäÈëÈç 1:1-2£¨ĞÇÆÚ 1..7£¬½Ú´Î 1..12£¬¿ªÊ¼²»´óÓÚ½áÊø£©¡£\n");
             continue;
         }
         slot->day = d;
@@ -161,106 +161,106 @@ static int prompt_slot(const char *prompt, TimeSlot *slot)
     }
 }
 
-/* æ•°æ®ç®¡ç†äºŒçº§èœå•ï¼šæ·»åŠ è¯¾ç¨‹ã€‚è¿”å› 0 è¡¨ç¤ºé‡åˆ° EOFã€‚ */
+/* Êı¾İ¹ÜÀí¶ş¼¶²Ëµ¥£ºÌí¼Ó¿Î³Ì¡£·µ»Ø 0 ±íÊ¾Óöµ½ EOF¡£ */
 static int add_course_from_input(Course *courses, int *courseCnt)
 {
     if (*courseCnt >= MAX_COURSES) {
-        printf("è¯¾ç¨‹æ•°é‡å·²è¾¾ä¸Šé™ï¼ˆ%dï¼‰ï¼Œæ— æ³•ç»§ç»­æ·»åŠ ã€‚\n", MAX_COURSES);
+        printf("¿Î³ÌÊıÁ¿ÒÑ´ïÉÏÏŞ£¨%d£©£¬ÎŞ·¨¼ÌĞøÌí¼Ó¡£\n", MAX_COURSES);
         return 1;
     }
 
     Course c;
     memset(&c, 0, sizeof(c));
-    printf("æ–°å¢è¯¾ç¨‹ï¼š\n");
-    if (!prompt_int("è¯¾ç¨‹å·: ", 1, 999999, &c.id)) return 0;
-    if (!prompt_text("è¯¾ç¨‹åï¼ˆä¸èƒ½å«è‹±æ–‡é€—å·ï¼‰: ", c.name, MAX_NAME)) return 0;
-    if (!prompt_int("å­¦åˆ†: ", 1, 20, &c.credit)) return 0;
-    if (!prompt_int("å®¹é‡: ", 0, 999999, &c.capacity)) return 0;
-    if (!prompt_int("æ—¶é—´æ®µæ•°é‡ï¼ˆ0~4ï¼‰: ", 0, MAX_SLOTS, &c.slotCnt)) return 0;
+    printf("ĞÂÔö¿Î³Ì£º\n");
+    if (!prompt_int("¿Î³ÌºÅ: ", 1, 999999, &c.id)) return 0;
+    if (!prompt_text("¿Î³ÌÃû£¨²»ÄÜº¬Ó¢ÎÄ¶ººÅ£©: ", c.name, MAX_NAME)) return 0;
+    if (!prompt_int("Ñ§·Ö: ", 1, 20, &c.credit)) return 0;
+    if (!prompt_int("ÈİÁ¿: ", 0, 999999, &c.capacity)) return 0;
+    if (!prompt_int("Ê±¼ä¶ÎÊıÁ¿£¨0~4£©: ", 0, MAX_SLOTS, &c.slotCnt)) return 0;
     for (int i = 0; i < c.slotCnt; i++) {
         char prompt[160];
         snprintf(prompt, sizeof(prompt),
-                 "ç¬¬ %d ä¸ªæ—¶é—´æ®µï¼ˆæ˜ŸæœŸ:å¼€å§‹-ç»“æŸï¼Œå¦‚ 1:1-2ï¼‰: ", i + 1);
+                 "µÚ %d ¸öÊ±¼ä¶Î£¨ĞÇÆÚ:¿ªÊ¼-½áÊø£¬Èç 1:1-2£©: ", i + 1);
         if (!prompt_slot(prompt, &c.slots[i])) return 0;
     }
-    if (!prompt_int("å…ˆä¿®è¯¾æ•°é‡ï¼ˆ0~8ï¼‰: ", 0, MAX_PREREQ, &c.prereqCnt)) return 0;
+    if (!prompt_int("ÏÈĞŞ¿ÎÊıÁ¿£¨0~8£©: ", 0, MAX_PREREQ, &c.prereqCnt)) return 0;
     for (int i = 0; i < c.prereqCnt; i++) {
         char prompt[160];
-        snprintf(prompt, sizeof(prompt), "ç¬¬ %d ä¸ªå…ˆä¿®è¯¾çš„è¯¾ç¨‹å·: ", i + 1);
+        snprintf(prompt, sizeof(prompt), "µÚ %d ¸öÏÈĞŞ¿ÎµÄ¿Î³ÌºÅ: ", i + 1);
         if (!prompt_int(prompt, 1, 999999, &c.prereq[i])) return 0;
     }
 
     int r = add_course(courses, courseCnt, &c);
-    if (r == OK) printf("è¯¾ç¨‹æ·»åŠ æˆåŠŸã€‚\n");
-    else if (r == ERR_DUPLICATE) printf("è¯¾ç¨‹å·å·²å­˜åœ¨ï¼Œæ·»åŠ å¤±è´¥ã€‚\n");
-    else if (r == ERR_NOT_FOUND) printf("å…ˆä¿®è¯¾ä¸å­˜åœ¨ï¼Œæ·»åŠ å¤±è´¥ã€‚\n");
-    else if (r == ERR_FULL) printf("è¯¾ç¨‹æ•°é‡å·²è¾¾ä¸Šé™ï¼Œæ·»åŠ å¤±è´¥ã€‚\n");
-    else if (r == ERR_INVALID) printf("è¯¾ç¨‹ä¿¡æ¯ä¸åˆæ³•ï¼Œæ·»åŠ å¤±è´¥ã€‚\n");
-    else printf("æ·»åŠ è¯¾ç¨‹å¤±è´¥ï¼ˆé”™è¯¯ç  %dï¼‰ã€‚\n", r);
+    if (r == OK) printf("¿Î³ÌÌí¼Ó³É¹¦¡£\n");
+    else if (r == ERR_DUPLICATE) printf("¿Î³ÌºÅÒÑ´æÔÚ£¬Ìí¼ÓÊ§°Ü¡£\n");
+    else if (r == ERR_NOT_FOUND) printf("ÏÈĞŞ¿Î²»´æÔÚ£¬Ìí¼ÓÊ§°Ü¡£\n");
+    else if (r == ERR_FULL) printf("¿Î³ÌÊıÁ¿ÒÑ´ïÉÏÏŞ£¬Ìí¼ÓÊ§°Ü¡£\n");
+    else if (r == ERR_INVALID) printf("¿Î³ÌĞÅÏ¢²»ºÏ·¨£¬Ìí¼ÓÊ§°Ü¡£\n");
+    else printf("Ìí¼Ó¿Î³ÌÊ§°Ü£¨´íÎóÂë %d£©¡£\n", r);
     return 1;
 }
 
-/* æ•°æ®ç®¡ç†äºŒçº§èœå•ï¼šæ·»åŠ å­¦ç”Ÿï¼ˆåˆå§‹æœªé€‰è¯¾ï¼‰ã€‚è¿”å› 0 è¡¨ç¤ºé‡åˆ° EOFã€‚ */
+/* Êı¾İ¹ÜÀí¶ş¼¶²Ëµ¥£ºÌí¼ÓÑ§Éú£¨³õÊ¼Î´Ñ¡¿Î£©¡£·µ»Ø 0 ±íÊ¾Óöµ½ EOF¡£ */
 static int add_student_from_input(Student *students, int *studentCnt)
 {
     if (*studentCnt >= MAX_STUDENTS) {
-        printf("å­¦ç”Ÿæ•°é‡å·²è¾¾ä¸Šé™ï¼ˆ%dï¼‰ï¼Œæ— æ³•ç»§ç»­æ·»åŠ ã€‚\n", MAX_STUDENTS);
+        printf("Ñ§ÉúÊıÁ¿ÒÑ´ïÉÏÏŞ£¨%d£©£¬ÎŞ·¨¼ÌĞøÌí¼Ó¡£\n", MAX_STUDENTS);
         return 1;
     }
 
     Student s;
     memset(&s, 0, sizeof(s));
-    printf("æ–°å¢å­¦ç”Ÿï¼ˆåˆå§‹æœªé€‰è¯¾ï¼‰ï¼š\n");
-    if (!prompt_text("å­¦å·: ", s.sid, MAX_SID)) return 0;
-    if (!prompt_text("å§“åï¼ˆä¸èƒ½å«è‹±æ–‡é€—å·ï¼‰: ", s.name, MAX_NAME)) return 0;
-    if (!prompt_int("å¹´çº§ï¼ˆå¦‚ 2026ï¼‰: ", 1, 9999, &s.grade)) return 0;
+    printf("ĞÂÔöÑ§Éú£¨³õÊ¼Î´Ñ¡¿Î£©£º\n");
+    if (!prompt_text("Ñ§ºÅ: ", s.sid, MAX_SID)) return 0;
+    if (!prompt_text("ĞÕÃû£¨²»ÄÜº¬Ó¢ÎÄ¶ººÅ£©: ", s.name, MAX_NAME)) return 0;
+    if (!prompt_int("Äê¼¶£¨Èç 2026£©: ", 1, 9999, &s.grade)) return 0;
 
     int r = add_student(students, studentCnt, &s);
-    if (r == OK) printf("å­¦ç”Ÿæ·»åŠ æˆåŠŸã€‚\n");
-    else if (r == ERR_DUPLICATE) printf("å­¦å·å·²å­˜åœ¨ï¼Œæ·»åŠ å¤±è´¥ã€‚\n");
-    else if (r == ERR_FULL) printf("å­¦ç”Ÿæ•°é‡å·²è¾¾ä¸Šé™ï¼Œæ·»åŠ å¤±è´¥ã€‚\n");
-    else if (r == ERR_INVALID) printf("å­¦ç”Ÿä¿¡æ¯ä¸åˆæ³•ï¼Œæ·»åŠ å¤±è´¥ã€‚\n");
-    else printf("æ·»åŠ å­¦ç”Ÿå¤±è´¥ï¼ˆé”™è¯¯ç  %dï¼‰ã€‚\n", r);
+    if (r == OK) printf("Ñ§ÉúÌí¼Ó³É¹¦¡£\n");
+    else if (r == ERR_DUPLICATE) printf("Ñ§ºÅÒÑ´æÔÚ£¬Ìí¼ÓÊ§°Ü¡£\n");
+    else if (r == ERR_FULL) printf("Ñ§ÉúÊıÁ¿ÒÑ´ïÉÏÏŞ£¬Ìí¼ÓÊ§°Ü¡£\n");
+    else if (r == ERR_INVALID) printf("Ñ§ÉúĞÅÏ¢²»ºÏ·¨£¬Ìí¼ÓÊ§°Ü¡£\n");
+    else printf("Ìí¼ÓÑ§ÉúÊ§°Ü£¨´íÎóÂë %d£©¡£\n", r);
     return 1;
 }
 
 /*
- * æ•°æ®ç®¡ç†äºŒçº§èœå•ï¼šè°ƒæ•´è¯¾ç¨‹å®¹é‡ã€‚
- * ä¸»è¦ç”¨äºæ¼”ç¤ºç»Ÿä¸€æŠ½ç­¾ï¼šå…ˆè®©æ»¡å‘˜è¯¾ç¨‹äº§ç”Ÿå€™è¡¥ï¼Œå†è°ƒå¤§å®¹é‡æ”¾å‡ºç©ºä½ã€‚
- * è¿”å› 0 è¡¨ç¤ºé‡åˆ° EOFã€‚
+ * Êı¾İ¹ÜÀí¶ş¼¶²Ëµ¥£ºµ÷Õû¿Î³ÌÈİÁ¿¡£
+ * Ö÷ÒªÓÃÓÚÑİÊ¾Í³Ò»³éÇ©£ºÏÈÈÃÂúÔ±¿Î³Ì²úÉúºò²¹£¬ÔÙµ÷´óÈİÁ¿·Å³ö¿ÕÎ»¡£
+ * ·µ»Ø 0 ±íÊ¾Óöµ½ EOF¡£
  */
 static int adjust_capacity_from_input(Course *courses, int courseCnt)
 {
     int cid;
-    if (!prompt_int("è¯¾ç¨‹å·: ", 1, 999999, &cid)) return 0;
+    if (!prompt_int("¿Î³ÌºÅ: ", 1, 999999, &cid)) return 0;
 
     int idx = course_find(courses, courseCnt, cid);
     if (idx < 0) {
-        printf("æ‰¾ä¸åˆ°è¯¥è¯¾ç¨‹ã€‚\n");
+        printf("ÕÒ²»µ½¸Ã¿Î³Ì¡£\n");
         return 1;
     }
-    printf("è¯¾ç¨‹ %d %sï¼šå½“å‰å·²é€‰ %d/%dã€‚\n",
+    printf("¿Î³Ì %d %s£ºµ±Ç°ÒÑÑ¡ %d/%d¡£\n",
            courses[idx].id, courses[idx].name,
            courses[idx].enrolled, courses[idx].capacity);
 
     int newCapacity;
-    if (!prompt_int("æ–°å®¹é‡: ", 0, 999999, &newCapacity)) return 0;
+    if (!prompt_int("ĞÂÈİÁ¿: ", 0, 999999, &newCapacity)) return 0;
     int r = set_course_capacity(courses, courseCnt, cid, newCapacity);
     if (r == OK) {
-        printf("å®¹é‡å·²è°ƒæ•´ä¸º %dã€‚\n", newCapacity);
-        printf("è‹¥è¯¥è¯¾ç¨‹å·²æœ‰å€™è¡¥ä¸”å®¹é‡å¤§äºå·²é€‰äººæ•°ï¼Œå¯å›ä¸»èœå•è¿è¡Œç»Ÿä¸€æŠ½ç­¾ã€‚\n");
+        printf("ÈİÁ¿ÒÑµ÷ÕûÎª %d¡£\n", newCapacity);
+        printf("Èô¸Ã¿Î³ÌÒÑÓĞºò²¹ÇÒÈİÁ¿´óÓÚÒÑÑ¡ÈËÊı£¬¿É»ØÖ÷²Ëµ¥ÔËĞĞÍ³Ò»³éÇ©¡£\n");
     } else if (r == ERR_NOT_FOUND) {
-        printf("æ‰¾ä¸åˆ°è¯¥è¯¾ç¨‹ã€‚\n");
+        printf("ÕÒ²»µ½¸Ã¿Î³Ì¡£\n");
     } else {
-        printf("è°ƒæ•´å®¹é‡å¤±è´¥ï¼ˆé”™è¯¯ç  %dï¼‰ã€‚\n", r);
+        printf("µ÷ÕûÈİÁ¿Ê§°Ü£¨´íÎóÂë %d£©¡£\n", r);
     }
     return 1;
 }
 
 /*
- * æ•°æ®ç®¡ç†äºŒçº§èœå•ã€‚
- * æ¯æ¬¡è¿›å…¥è¿™ä¸ªå­èœå•éƒ½é‡æ–°æ˜¾ç¤ºèœå•ï¼›æ“ä½œç»“æŸåæŒ‰å›è½¦è¿”å›ã€‚
- * 0 è¿”å›ä¸»èœå•ï¼›é‡åˆ° EOF ä¹Ÿç›´æ¥è¿”å›ã€‚
+ * Êı¾İ¹ÜÀí¶ş¼¶²Ëµ¥¡£
+ * Ã¿´Î½øÈëÕâ¸ö×Ó²Ëµ¥¶¼ÖØĞÂÏÔÊ¾²Ëµ¥£»²Ù×÷½áÊøºó°´»Ø³µ·µ»Ø¡£
+ * 0 ·µ»ØÖ÷²Ëµ¥£»Óöµ½ EOF Ò²Ö±½Ó·µ»Ø¡£
  */
 static void data_management_menu(Course *courses, int *courseCnt,
                                  Student *students, int *studentCnt)
@@ -268,13 +268,13 @@ static void data_management_menu(Course *courses, int *courseCnt,
     char line[128];
     while (1) {
         clear_screen();
-        printf("========= æ•°æ®ç®¡ç† =========\n");
-        printf(" 1. æ·»åŠ è¯¾ç¨‹\n");
-        printf(" 2. æ·»åŠ å­¦ç”Ÿ\n");
-        printf(" 3. è°ƒæ•´è¯¾ç¨‹å®¹é‡ï¼ˆç”¨äºæ¼”ç¤ºæŠ½ç­¾ï¼‰\n");
-        printf(" 0. è¿”å›ä¸»èœå•\n");
-        printf("å½“å‰ï¼š%d é—¨è¯¾ç¨‹ï¼Œ%d åå­¦ç”Ÿ\n", *courseCnt, *studentCnt);
-        printf("è¯·é€‰æ‹©: ");
+        printf("========= Êı¾İ¹ÜÀí =========\n");
+        printf(" 1. Ìí¼Ó¿Î³Ì\n");
+        printf(" 2. Ìí¼ÓÑ§Éú\n");
+        printf(" 3. µ÷Õû¿Î³ÌÈİÁ¿£¨ÓÃÓÚÑİÊ¾³éÇ©£©\n");
+        printf(" 0. ·µ»ØÖ÷²Ëµ¥\n");
+        printf("µ±Ç°£º%d ÃÅ¿Î³Ì£¬%d ÃûÑ§Éú\n", *courseCnt, *studentCnt);
+        printf("ÇëÑ¡Ôñ: ");
         fflush(stdout);
 
         if (!read_line(line, sizeof(line))) return;
@@ -282,7 +282,7 @@ static void data_management_menu(Course *courses, int *courseCnt,
 
         int choice;
         if (sscanf(line, "%d", &choice) != 1) {
-            printf("è¾“å…¥æ— æ•ˆï¼Œè¯·è¾“å…¥ 0~3 ä¹‹é—´çš„æ•°å­—ã€‚\n");
+            printf("ÊäÈëÎŞĞ§£¬ÇëÊäÈë 0~3 Ö®¼äµÄÊı×Ö¡£\n");
             pause_enter();
             continue;
         }
@@ -303,7 +303,7 @@ static void data_management_menu(Course *courses, int *courseCnt,
         case 0:
             return;
         default:
-            printf("æ²¡æœ‰è¿™ä¸ªé€‰é¡¹ã€‚\n");
+            printf("Ã»ÓĞÕâ¸öÑ¡Ïî¡£\n");
             pause_enter();
             break;
         }
@@ -311,8 +311,8 @@ static void data_management_menu(Course *courses, int *courseCnt,
 }
 
 /*
- * ä¿å­˜è¯¾ç¨‹å’Œå­¦ç”Ÿæ•°æ®ã€‚ä¸¤ä¸ªæ–‡ä»¶éƒ½ä¿å­˜æˆåŠŸæ‰è¿”å› 1ï¼Œå¦åˆ™è¿”å› 0ã€‚
- * ä»»ä½•ä¸€ä¸ªä¿å­˜å¤±è´¥éƒ½ä¼šå‘è°ƒç”¨æ–¹è¿”å›å¤±è´¥ï¼Œè®©ç¨‹åºæç¤ºç”¨æˆ·æ£€æŸ¥ data/ ç›®å½•ã€‚
+ * ±£´æ¿Î³ÌºÍÑ§ÉúÊı¾İ¡£Á½¸öÎÄ¼ş¶¼±£´æ³É¹¦²Å·µ»Ø 1£¬·ñÔò·µ»Ø 0¡£
+ * ÈÎºÎÒ»¸ö±£´æÊ§°Ü¶¼»áÏòµ÷ÓÃ·½·µ»ØÊ§°Ü£¬ÈÃ³ÌĞòÌáÊ¾ÓÃ»§¼ì²é data/ Ä¿Â¼¡£
  */
 static int save_all_data(const Course *courses, int courseCnt,
                          const Student *students, int studentCnt)
@@ -323,27 +323,29 @@ static int save_all_data(const Course *courses, int courseCnt,
 }
 
 /*
- * mainï¼šç¨‹åºä¸»å¾ªç¯ã€‚
+ * main£º³ÌĞòÖ÷Ñ­»·¡£
  *
- * ä¸‰ç»„å›ºå®šæ•°ç»„ï¼š
- *   courses[]   è¯¾ç¨‹æ± ï¼Œæœ€å¤š MAX_COURSES é—¨ï¼›
- *   students[]  å­¦ç”Ÿæ± ï¼Œæœ€å¤š MAX_STUDENTS äººï¼›
- *   waitlists[] æ¯é—¨è¯¾å¯¹åº”çš„å€™è¡¥é˜Ÿåˆ—ï¼Œä¸ courses[] ä¸‹æ ‡ä¸€ä¸€å¯¹åº”ã€‚
+ * Èı×é¹Ì¶¨Êı×é£º
+ *   courses[]   ¿Î³Ì³Ø£¬×î¶à MAX_COURSES ÃÅ£»
+ *   students[]  Ñ§Éú³Ø£¬×î¶à MAX_STUDENTS ÈË£»
+ *   waitlists[] Ã¿ÃÅ¿Î¶ÔÓ¦µÄºò²¹¶ÓÁĞ£¬Óë courses[] ÏÂ±êÒ»Ò»¶ÔÓ¦¡£
  */
 int main(void)
 {
 #ifdef _WIN32
-    /* ç»Ÿä¸€ Windows æ§åˆ¶å°ä¸æ ‡å‡†æµçš„ç¼–ç ï¼Œé¿å…ä¸­æ–‡ç•Œé¢ä¹±ç ã€‚ */
+#ifndef DS_GBK_CONSOLE
+    /* Í³Ò» Windows ¿ØÖÆÌ¨Óë±ê×¼Á÷µÄ±àÂë£¬±ÜÃâÖĞÎÄ½çÃæÂÒÂë¡£ */
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
 #endif
+#endif
 
-    /* æ‰€æœ‰æ•°æ®éƒ½ä½¿ç”¨å›ºå®šå¤§å°çš„æ•°ç»„ï¼Œç¨‹åºè¿è¡ŒæœŸé—´ä¸è¿›è¡ŒåŠ¨æ€æ‰©å®¹ã€‚ */
+    /* ËùÓĞÊı¾İ¶¼Ê¹ÓÃ¹Ì¶¨´óĞ¡µÄÊı×é£¬³ÌĞòÔËĞĞÆÚ¼ä²»½øĞĞ¶¯Ì¬À©Èİ¡£ */
     Course courses[MAX_COURSES];
     Student students[MAX_STUDENTS];
     WaitList waitlists[MAX_COURSES];
     int courseCnt = 0, studentCnt = 0;
-    /* è®°å½•ä¸¤ä¸ª CSV æ˜¯å¦æˆåŠŸåŠ è½½ï¼ŒEOF è‡ªåŠ¨ä¿å­˜æ—¶éœ€è¦ç”¨åˆ°ã€‚ */
+    /* ¼ÇÂ¼Á½¸ö CSV ÊÇ·ñ³É¹¦¼ÓÔØ£¬EOF ×Ô¶¯±£´æÊ±ĞèÒªÓÃµ½¡£ */
     int coursesLoaded = 0, studentsLoaded = 0;
 
     if (load_courses("data/courses.csv", courses, &courseCnt) != OK) {
@@ -358,8 +360,8 @@ int main(void)
     }
 
     /*
-     * å­¦ç”Ÿæ–‡ä»¶é‡Œçš„ chosen æ‰æ˜¯â€œé€‰äº†å“ªäº›è¯¾â€çš„åŸå§‹è®°å½•ï¼Œ
-     * è¯¾ç¨‹æ–‡ä»¶é‡Œçš„ enrolled åªæ˜¯ç»Ÿè®¡å€¼ï¼Œæ‰€ä»¥è¿™é‡Œä» chosen é‡æ–°ç´¯åŠ ã€‚
+     * Ñ§ÉúÎÄ¼şÀïµÄ chosen ²ÅÊÇ¡°Ñ¡ÁËÄÄĞ©¿Î¡±µÄÔ­Ê¼¼ÇÂ¼£¬
+     * ¿Î³ÌÎÄ¼şÀïµÄ enrolled Ö»ÊÇÍ³¼ÆÖµ£¬ËùÒÔÕâÀï´Ó chosen ÖØĞÂÀÛ¼Ó¡£
      */
     for (int i = 0; i < courseCnt; i++) courses[i].enrolled = 0;
     for (int i = 0; i < studentCnt; i++) {
@@ -370,42 +372,42 @@ int main(void)
     }
 
     /*
-     * å€™è¡¥é˜Ÿåˆ—ä¹ŸæŒ‰ MAX_COURSES å…¨éƒ¨åˆå§‹åŒ–ã€‚
-     * ä»¥åè¿è¡ŒæœŸæ–°å¢è¯¾ç¨‹æ—¶ï¼Œæ–°è¯¾ç¨‹ç›´æ¥ä½¿ç”¨å®ƒå¯¹åº”çš„ç©ºå€™è¡¥é˜Ÿåˆ—æ§½ä½ã€‚
+     * ºò²¹¶ÓÁĞÒ²°´ MAX_COURSES È«²¿³õÊ¼»¯¡£
+     * ÒÔºóÔËĞĞÆÚĞÂÔö¿Î³ÌÊ±£¬ĞÂ¿Î³ÌÖ±½ÓÊ¹ÓÃËü¶ÔÓ¦µÄ¿Õºò²¹¶ÓÁĞ²ÛÎ»¡£
      */
     for (int i = 0; i < MAX_COURSES; i++) waitlist_init(&waitlists[i]);
 
     /*
-     * è®©é€‰è¯¾é˜¶æ®µä½¿ç”¨çš„é»˜è®¤ä¼˜å…ˆçº§åœ¨æ¯æ¬¡è¿è¡Œä¸­ä¸åŒã€‚
-     * lottery_run ä¼šç”¨è‡ªå·±çš„ seed å†è°ƒç”¨ srandï¼Œæ‰€ä»¥æŠ½ç­¾ç»“æœä»å¯å¤ç°ã€‚
+     * ÈÃÑ¡¿Î½×¶ÎÊ¹ÓÃµÄÄ¬ÈÏÓÅÏÈ¼¶ÔÚÃ¿´ÎÔËĞĞÖĞ²»Í¬¡£
+     * lottery_run »áÓÃ×Ô¼ºµÄ seed ÔÙµ÷ÓÃ srand£¬ËùÒÔ³éÇ©½á¹ûÈÔ¿É¸´ÏÖ¡£
      */
-    /* NULL ç­‰ä»·äº C++11 çš„ nullptrï¼Œä½†æ—§ç¼–è¯‘å™¨ä¹Ÿèƒ½è¯†åˆ«ã€‚ */
+    /* NULL µÈ¼ÛÓÚ C++11 µÄ nullptr£¬µ«¾É±àÒëÆ÷Ò²ÄÜÊ¶±ğ¡£ */
     srand((unsigned)time(NULL));
 
     char line[128];
-    /* æ˜¯å¦åœ¨æ¯æ¬¡æ¸…å±åè‡ªåŠ¨æ‰“å°å…¨éƒ¨è¯¾ç¨‹ï¼›å®ƒåªæ˜¯å½“å‰è¿è¡ŒæœŸé—´çš„ç•Œé¢çŠ¶æ€ã€‚ */
+    /* ÊÇ·ñÔÚÃ¿´ÎÇåÆÁºó×Ô¶¯´òÓ¡È«²¿¿Î³Ì£»ËüÖ»ÊÇµ±Ç°ÔËĞĞÆÚ¼äµÄ½çÃæ×´Ì¬¡£ */
     int showAllCourses = 0;
 
     while (1) {
-        /* æ¯ä¸€è½®èœå•éƒ½ä»æ¸…å±å¼€å§‹ï¼Œé¿å…ä¸Šä¸€è½®è¾“å‡ºè¶Šç§¯è¶Šå¤šã€‚ */
+        /* Ã¿Ò»ÂÖ²Ëµ¥¶¼´ÓÇåÆÁ¿ªÊ¼£¬±ÜÃâÉÏÒ»ÂÖÊä³öÔ½»ıÔ½¶à¡£ */
         clear_screen();
-        if (!coursesLoaded) printf("æç¤ºï¼šè¯»å– data/courses.csv å¤±è´¥ï¼Œè¯¾ç¨‹ä¸ºç©ºã€‚\n");
-        if (!studentsLoaded) printf("æç¤ºï¼šè¯»å– data/students.csv å¤±è´¥ï¼Œå­¦ç”Ÿä¸ºç©ºã€‚\n");
-        printf("========= é«˜æ ¡é€‰è¯¾è°ƒåº¦ç³»ç»Ÿ =========\n");
-        printf(" 1. æŸ¥çœ‹å…¨éƒ¨è¯¾ç¨‹ï¼ˆè‡ªåŠ¨æ˜¾ç¤ºï¼š%sï¼‰\n", showAllCourses ? "å¼€" : "å…³");
-        printf(" 2. å­¦ç”Ÿé€‰è¯¾\n");
-        printf(" 3. å­¦ç”Ÿé€€è¯¾\n");
-        printf(" 4. æŸ¥çœ‹ä¸ªäººè¯¾è¡¨\n");
-        printf(" 5. æŸ¥è¯¢è¯¾ç¨‹å€™è¡¥\n");
-        printf(" 6. è¿è¡Œç»Ÿä¸€æŠ½ç­¾\n");
-        printf(" 7. ç»Ÿè®¡æŠ¥è¡¨\n");
-        printf(" 8. æ•°æ®ç®¡ç†ï¼ˆæ–°å¢è¯¾ç¨‹/å­¦ç”Ÿ/è°ƒæ•´å®¹é‡ï¼‰\n");
-        printf(" 0. ä¿å­˜å¹¶é€€å‡º\n");
+        if (!coursesLoaded) printf("ÌáÊ¾£º¶ÁÈ¡ data/courses.csv Ê§°Ü£¬¿Î³ÌÎª¿Õ¡£\n");
+        if (!studentsLoaded) printf("ÌáÊ¾£º¶ÁÈ¡ data/students.csv Ê§°Ü£¬Ñ§ÉúÎª¿Õ¡£\n");
+        printf("========= ¸ßĞ£Ñ¡¿Îµ÷¶ÈÏµÍ³ =========\n");
+        printf(" 1. ²é¿´È«²¿¿Î³Ì£¨×Ô¶¯ÏÔÊ¾£º%s£©\n", showAllCourses ? "¿ª" : "¹Ø");
+        printf(" 2. Ñ§ÉúÑ¡¿Î\n");
+        printf(" 3. Ñ§ÉúÍË¿Î\n");
+        printf(" 4. ²é¿´¸öÈË¿Î±í\n");
+        printf(" 5. ²éÑ¯¿Î³Ìºò²¹\n");
+        printf(" 6. ÔËĞĞÍ³Ò»³éÇ©\n");
+        printf(" 7. Í³¼Æ±¨±í\n");
+        printf(" 8. Êı¾İ¹ÜÀí£¨ĞÂÔö¿Î³Ì/Ñ§Éú/µ÷ÕûÈİÁ¿£©\n");
+        printf(" 0. ±£´æ²¢ÍË³ö\n");
         if (showAllCourses) {
             printf("\n");
             print_course_list(courses, courseCnt);
         }
-        printf("è¯·é€‰æ‹©: ");
+        printf("ÇëÑ¡Ôñ: ");
         fflush(stdout);
 
         if (!read_line(line, sizeof(line))) break;
@@ -413,109 +415,109 @@ int main(void)
 
         int choice;
         if (sscanf(line, "%d", &choice) != 1) {
-            printf("è¾“å…¥æ— æ•ˆï¼Œè¯·è¾“å…¥ 0~8 ä¹‹é—´çš„æ•°å­—ã€‚\n");
+            printf("ÊäÈëÎŞĞ§£¬ÇëÊäÈë 0~8 Ö®¼äµÄÊı×Ö¡£\n");
             pause_enter();
             continue;
         }
 
         switch (choice) {
-        /* 1. æŸ¥çœ‹è¯¾ç¨‹ï¼Œå¹¶è¯¢é—®æ˜¯å¦ä»¥åæ¯æ¬¡æ¸…å±åéƒ½è‡ªåŠ¨æ˜¾ç¤ºå…¨éƒ¨è¯¾ç¨‹ã€‚ */
+        /* 1. ²é¿´¿Î³Ì£¬²¢Ñ¯ÎÊÊÇ·ñÒÔºóÃ¿´ÎÇåÆÁºó¶¼×Ô¶¯ÏÔÊ¾È«²¿¿Î³Ì¡£ */
         case 1:
             if (!showAllCourses) {
                 print_course_list(courses, courseCnt);
             } else {
-                printf("å…¨éƒ¨è¯¾ç¨‹å·²æ˜¾ç¤ºåœ¨ä¸Šæ–¹ã€‚\n");
+                printf("È«²¿¿Î³ÌÒÑÏÔÊ¾ÔÚÉÏ·½¡£\n");
             }
-            printf("\næ˜¯å¦æ¯æ¬¡æ¸…å±åéƒ½è‡ªåŠ¨æ˜¾ç¤ºå…¨éƒ¨è¯¾ç¨‹ï¼Ÿ"
-                   "ï¼ˆy=å¼€å¯ï¼Œn=å…³é—­ï¼Œç›´æ¥å›è½¦ä¿æŒå½“å‰[%s]ï¼‰: ",
-                   showAllCourses ? "å¼€" : "å…³");
+            printf("\nÊÇ·ñÃ¿´ÎÇåÆÁºó¶¼×Ô¶¯ÏÔÊ¾È«²¿¿Î³Ì£¿"
+                   "£¨y=¿ªÆô£¬n=¹Ø±Õ£¬Ö±½Ó»Ø³µ±£³Öµ±Ç°[%s]£©: ",
+                   showAllCourses ? "¿ª" : "¹Ø");
             fflush(stdout);
             if (read_line(line, sizeof(line))) {
                 if (line[0] == 'y' || line[0] == 'Y') {
                     showAllCourses = 1;
-                    printf("å·²å¼€å¯è‡ªåŠ¨æ˜¾ç¤ºã€‚\n");
+                    printf("ÒÑ¿ªÆô×Ô¶¯ÏÔÊ¾¡£\n");
                 } else if (line[0] == 'n' || line[0] == 'N') {
                     showAllCourses = 0;
-                    printf("å·²å…³é—­è‡ªåŠ¨æ˜¾ç¤ºã€‚\n");
+                    printf("ÒÑ¹Ø±Õ×Ô¶¯ÏÔÊ¾¡£\n");
                 }
             }
             pause_enter();
             break;
 
-        /* 2. å­¦ç”Ÿé€‰è¯¾ï¼šçœŸæ­£é€»è¾‘åœ¨ lottery.cpp çš„ enroll_courseã€‚ */
+        /* 2. Ñ§ÉúÑ¡¿Î£ºÕæÕıÂß¼­ÔÚ lottery.cpp µÄ enroll_course¡£ */
         case 2: {
             char sid[MAX_SID];
-            printf("è¯·è¾“å…¥å­¦å·: ");
+            printf("ÇëÊäÈëÑ§ºÅ: ");
             if (!read_line(sid, sizeof(sid))) break;
-            printf("è¯·è¾“å…¥è¯¾ç¨‹å·: ");
+            printf("ÇëÊäÈë¿Î³ÌºÅ: ");
             if (!read_line(line, sizeof(line))) break;
             int cid = atoi(line);
 
             int r = enroll_course(courses, courseCnt, students, studentCnt,
                                   waitlists, sid, cid);
-            if (r == OK) printf("é€‰è¯¾æˆåŠŸã€‚\n");
-            else if (r == STATUS_WAITLISTED) printf("è¯¾ç¨‹å·²æ»¡ï¼Œå·²è¿›å…¥å€™è¡¥é˜Ÿåˆ—ã€‚\n");
-            else if (r == ERR_NOT_FOUND) printf("å­¦å·æˆ–è¯¾ç¨‹ä¸å­˜åœ¨ã€‚\n");
-            else if (r == ERR_DUPLICATE) printf("å·²ç»é€‰è¿‡è¿™é—¨è¯¾ï¼Œæˆ–å·²åœ¨å€™è¡¥é˜Ÿåˆ—ä¸­ã€‚\n");
-            else if (r == ERR_CONFLICT) printf("ä¸å·²é€‰è¯¾ç¨‹æ—¶é—´å†²çªã€‚\n");
-            else if (r == ERR_PREREQ) printf("å…ˆä¿®è¯¾æœªæ»¡è¶³ã€‚\n");
-            else if (r == ERR_FULL) printf("è¯¾è¡¨å·²æ»¡ï¼Œæˆ–å€™è¡¥é˜Ÿåˆ—å·²æ»¡ã€‚\n");
-            else printf("é€‰è¯¾å¤±è´¥ï¼ˆé”™è¯¯ç  %dï¼‰\n", r);
+            if (r == OK) printf("Ñ¡¿Î³É¹¦¡£\n");
+            else if (r == STATUS_WAITLISTED) printf("¿Î³ÌÒÑÂú£¬ÒÑ½øÈëºò²¹¶ÓÁĞ¡£\n");
+            else if (r == ERR_NOT_FOUND) printf("Ñ§ºÅ»ò¿Î³Ì²»´æÔÚ¡£\n");
+            else if (r == ERR_DUPLICATE) printf("ÒÑ¾­Ñ¡¹ıÕâÃÅ¿Î£¬»òÒÑÔÚºò²¹¶ÓÁĞÖĞ¡£\n");
+            else if (r == ERR_CONFLICT) printf("ÓëÒÑÑ¡¿Î³ÌÊ±¼ä³åÍ»¡£\n");
+            else if (r == ERR_PREREQ) printf("ÏÈĞŞ¿ÎÎ´Âú×ã¡£\n");
+            else if (r == ERR_FULL) printf("¿Î±íÒÑÂú£¬»òºò²¹¶ÓÁĞÒÑÂú¡£\n");
+            else printf("Ñ¡¿ÎÊ§°Ü£¨´íÎóÂë %d£©\n", r);
             pause_enter();
             break;
         }
 
-        /* 3. å­¦ç”Ÿé€€è¯¾ï¼šçœŸæ­£é€»è¾‘åœ¨ lottery.cpp çš„ drop_courseã€‚ */
+        /* 3. Ñ§ÉúÍË¿Î£ºÕæÕıÂß¼­ÔÚ lottery.cpp µÄ drop_course¡£ */
         case 3: {
             char sid[MAX_SID];
-            printf("è¯·è¾“å…¥å­¦å·: ");
+            printf("ÇëÊäÈëÑ§ºÅ: ");
             if (!read_line(sid, sizeof(sid))) break;
-            printf("è¯·è¾“å…¥è¯¾ç¨‹å·: ");
+            printf("ÇëÊäÈë¿Î³ÌºÅ: ");
             if (!read_line(line, sizeof(line))) break;
             int cid = atoi(line);
 
             int r = drop_course(courses, courseCnt, students, studentCnt,
                                 waitlists, sid, cid);
-            if (r == OK) printf("é€€è¯¾æˆåŠŸï¼ˆè‹¥æœ‰äººå€™è¡¥ï¼Œå·²è‡ªåŠ¨é€’è¡¥ï¼‰ã€‚\n");
-            else if (r == ERR_NOT_FOUND) printf("å­¦ç”Ÿã€è¯¾ç¨‹ä¸å­˜åœ¨ï¼Œæˆ–è¯¥å­¦ç”Ÿæ²¡é€‰è¿™é—¨è¯¾ã€‚\n");
-            else printf("é€€è¯¾å¤±è´¥ï¼ˆé”™è¯¯ç  %dï¼‰\n", r);
+            if (r == OK) printf("ÍË¿Î³É¹¦£¨ÈôÓĞÈËºò²¹£¬ÒÑ×Ô¶¯µİ²¹£©¡£\n");
+            else if (r == ERR_NOT_FOUND) printf("Ñ§Éú¡¢¿Î³Ì²»´æÔÚ£¬»ò¸ÃÑ§ÉúÃ»Ñ¡ÕâÃÅ¿Î¡£\n");
+            else printf("ÍË¿ÎÊ§°Ü£¨´íÎóÂë %d£©\n", r);
             pause_enter();
             break;
         }
 
-        /* 4. æŸ¥çœ‹ä¸ªäººè¯¾è¡¨ã€‚ */
+        /* 4. ²é¿´¸öÈË¿Î±í¡£ */
         case 4: {
             char sid[MAX_SID];
-            printf("è¯·è¾“å…¥å­¦å·: ");
+            printf("ÇëÊäÈëÑ§ºÅ: ");
             if (!read_line(sid, sizeof(sid))) break;
             int idx = student_find(students, studentCnt, sid);
-            if (idx < 0) printf("æ‰¾ä¸åˆ°è¯¥å­¦å·ã€‚\n");
+            if (idx < 0) printf("ÕÒ²»µ½¸ÃÑ§ºÅ¡£\n");
             else print_student_schedule(courses, courseCnt, &students[idx]);
             pause_enter();
             break;
         }
 
         /*
-         * 5. æŸ¥è¯¢æŸé—¨è¯¾çš„å€™è¡¥é˜Ÿåˆ—ã€‚
-         * å¤§é¡¶å †æ•°ç»„çš„é¡ºåºä¸ç­‰äºä¼˜å…ˆçº§é¡ºåºï¼Œæ‰€ä»¥å…ˆå¤åˆ¶ä¸€ä»½ï¼Œå†ä¸æ–­å¼¹å‡ºå †é¡¶ï¼Œ
-         * è¿™æ ·æ—¢èƒ½æŒ‰ä¼˜å…ˆçº§ä»é«˜åˆ°ä½æ˜¾ç¤ºï¼Œä¹Ÿä¸ä¼šç ´ååŸæ¥çš„å€™è¡¥é˜Ÿåˆ—ã€‚
+         * 5. ²éÑ¯Ä³ÃÅ¿ÎµÄºò²¹¶ÓÁĞ¡£
+         * ´ó¶¥¶ÑÊı×éµÄË³Ğò²»µÈÓÚÓÅÏÈ¼¶Ë³Ğò£¬ËùÒÔÏÈ¸´ÖÆÒ»·İ£¬ÔÙ²»¶Ïµ¯³ö¶Ñ¶¥£¬
+         * ÕâÑù¼ÈÄÜ°´ÓÅÏÈ¼¶´Ó¸ßµ½µÍÏÔÊ¾£¬Ò²²»»áÆÆ»µÔ­À´µÄºò²¹¶ÓÁĞ¡£
          */
         case 5: {
-            printf("è¯·è¾“å…¥è¯¾ç¨‹å·: ");
+            printf("ÇëÊäÈë¿Î³ÌºÅ: ");
             if (!read_line(line, sizeof(line))) break;
             int cid = atoi(line);
             int idx = course_find(courses, courseCnt, cid);
             if (idx < 0) {
-                printf("æ‰¾ä¸åˆ°è¯¥è¯¾ç¨‹ã€‚\n");
+                printf("ÕÒ²»µ½¸Ã¿Î³Ì¡£\n");
             } else {
-                printf("è¯¾ç¨‹ %d %s å€™è¡¥ %d äººï¼ˆæŒ‰ä¼˜å…ˆçº§ä»é«˜åˆ°ä½ï¼‰ï¼š\n",
+                printf("¿Î³Ì %d %s ºò²¹ %d ÈË£¨°´ÓÅÏÈ¼¶´Ó¸ßµ½µÍ£©£º\n",
                        courses[idx].id, courses[idx].name, waitlists[idx].size);
 
-                /* å †æ•°ç»„ä¸æ˜¯æŒ‰ä¼˜å…ˆçº§æ’åºçš„ï¼Œæ‹·è´ä¸€ä»½å†é€ä¸ªå¼¹å‡ºå †é¡¶æ˜¾ç¤ºã€‚ */
+                /* ¶ÑÊı×é²»ÊÇ°´ÓÅÏÈ¼¶ÅÅĞòµÄ£¬¿½±´Ò»·İÔÙÖğ¸öµ¯³ö¶Ñ¶¥ÏÔÊ¾¡£ */
                 WaitList temp = waitlists[idx];
                 char ignored[MAX_SID];
                 while (temp.size > 0) {
-                    printf("  %sï¼ˆä¼˜å…ˆçº§ %dï¼‰\n",
+                    printf("  %s£¨ÓÅÏÈ¼¶ %d£©\n",
                            temp.a[0].sid, temp.a[0].priority);
                     if (waitlist_pop(&temp, ignored) != OK) break;
                 }
@@ -524,18 +526,18 @@ int main(void)
             break;
         }
 
-        /* 6. ç»Ÿä¸€æŠ½ç­¾ï¼šæŒ‰ seed é‡å»ºå€™è¡¥ä¼˜å…ˆçº§å’Œå †ï¼Œå†æŒ‰ä¼˜å…ˆçº§é€’è¡¥ã€‚ */
+        /* 6. Í³Ò»³éÇ©£º°´ seed ÖØ½¨ºò²¹ÓÅÏÈ¼¶ºÍ¶Ñ£¬ÔÙ°´ÓÅÏÈ¼¶µİ²¹¡£ */
         case 6: {
-            printf("è¯·è¾“å…¥éšæœºç§å­ï¼ˆç›´æ¥å›è½¦ = 1ï¼‰: ");
+            printf("ÇëÊäÈëËæ»úÖÖ×Ó£¨Ö±½Ó»Ø³µ = 1£©: ");
             if (!read_line(line, sizeof(line))) break;
             unsigned seed = (line[0] != '\0') ? (unsigned)atoi(line) : 1u;
             lottery_run(courses, courseCnt, students, studentCnt, waitlists, seed);
-            printf("æŠ½ç­¾å®Œæˆï¼ˆç§å­ %uï¼‰ã€‚\n", seed);
+            printf("³éÇ©Íê³É£¨ÖÖ×Ó %u£©¡£\n", seed);
             pause_enter();
             break;
         }
 
-        /* 7. ç»Ÿè®¡æŠ¥è¡¨ï¼šåˆ†åˆ«è°ƒç”¨ report æ¨¡å—çš„ä¸‰ä¸ªå‡½æ•°ã€‚ */
+        /* 7. Í³¼Æ±¨±í£º·Ö±ğµ÷ÓÃ report Ä£¿éµÄÈı¸öº¯Êı¡£ */
         case 7:
             report_summary(courses, courseCnt, students, studentCnt);
             report_top_courses(courses, courseCnt, 10);
@@ -543,39 +545,39 @@ int main(void)
             pause_enter();
             break;
 
-        /* 8. è¿›å…¥æ•°æ®ç®¡ç†äºŒçº§èœå•ï¼šæ·»åŠ è¯¾ç¨‹/å­¦ç”Ÿã€è°ƒæ•´è¯¾ç¨‹å®¹é‡ã€‚ */
+        /* 8. ½øÈëÊı¾İ¹ÜÀí¶ş¼¶²Ëµ¥£ºÌí¼Ó¿Î³Ì/Ñ§Éú¡¢µ÷Õû¿Î³ÌÈİÁ¿¡£ */
         case 8:
             data_management_menu(courses, &courseCnt, students, &studentCnt);
             break;
 
-        /* 0. æ­£å¸¸ä¿å­˜å¹¶é€€å‡ºã€‚ */
+        /* 0. Õı³£±£´æ²¢ÍË³ö¡£ */
         case 0:
             if (!save_all_data(courses, courseCnt, students, studentCnt)) {
-                printf("ä¿å­˜å¤±è´¥ï¼Œè¯·æ£€æŸ¥ data/ ç›®å½•æ˜¯å¦å¯å†™ã€‚\n");
+                printf("±£´æÊ§°Ü£¬Çë¼ì²é data/ Ä¿Â¼ÊÇ·ñ¿ÉĞ´¡£\n");
                 return 1;
             }
-            printf("å·²ä¿å­˜ï¼Œé€€å‡ºã€‚\n");
+            printf("ÒÑ±£´æ£¬ÍË³ö¡£\n");
             return 0;
 
         default:
-            printf("æ²¡æœ‰è¿™ä¸ªé€‰é¡¹ï¼Œè¯·è¾“å…¥ 0~8ã€‚\n");
+            printf("Ã»ÓĞÕâ¸öÑ¡Ïî£¬ÇëÊäÈë 0~8¡£\n");
             pause_enter();
             break;
         }
     }
 
     /*
-     * è¾“å…¥ç»“æŸï¼ˆä¾‹å¦‚ Ctrl+D / ç®¡é“è¾“å…¥ç»“æŸï¼‰æ—¶è‡ªåŠ¨ä¿å­˜ã€‚
-     * åªæœ‰è¯¾ç¨‹ã€å­¦ç”Ÿä¸¤ä»½æ•°æ®éƒ½æˆåŠŸåŠ è½½æ—¶æ‰ä¿å­˜ï¼Œé¿å…æŠŠè¯»å–å¤±è´¥çš„æ–‡ä»¶è¦†ç›–æˆç©ºæ–‡ä»¶ã€‚
+     * ÊäÈë½áÊø£¨ÀıÈç Ctrl+D / ¹ÜµÀÊäÈë½áÊø£©Ê±×Ô¶¯±£´æ¡£
+     * Ö»ÓĞ¿Î³Ì¡¢Ñ§ÉúÁ½·İÊı¾İ¶¼³É¹¦¼ÓÔØÊ±²Å±£´æ£¬±ÜÃâ°Ñ¶ÁÈ¡Ê§°ÜµÄÎÄ¼ş¸²¸Ç³É¿ÕÎÄ¼ş¡£
      */
     if (coursesLoaded && studentsLoaded) {
         if (!save_all_data(courses, courseCnt, students, studentCnt)) {
-            printf("ä¿å­˜å¤±è´¥ï¼Œè¯·æ£€æŸ¥ data/ ç›®å½•æ˜¯å¦å¯å†™ã€‚\n");
+            printf("±£´æÊ§°Ü£¬Çë¼ì²é data/ Ä¿Â¼ÊÇ·ñ¿ÉĞ´¡£\n");
             return 1;
         }
-        printf("\nè¾“å…¥ç»“æŸï¼Œå·²è‡ªåŠ¨ä¿å­˜å¹¶é€€å‡ºã€‚\n");
+        printf("\nÊäÈë½áÊø£¬ÒÑ×Ô¶¯±£´æ²¢ÍË³ö¡£\n");
     } else {
-        printf("\nè¾“å…¥ç»“æŸï¼Œæ•°æ®æœªå®Œæ•´åŠ è½½ï¼Œæœªè‡ªåŠ¨ä¿å­˜ã€‚\n");
+        printf("\nÊäÈë½áÊø£¬Êı¾İÎ´ÍêÕû¼ÓÔØ£¬Î´×Ô¶¯±£´æ¡£\n");
     }
 
     return 0;

@@ -6,18 +6,18 @@
 #include "course.h"
 
 /*
- * io æ¨¡å—ï¼ˆæ¨¡å—è´Ÿè´£äººï¼šjokerï¼‰ï¼šCSV è¯»å†™å’Œè¿è¡ŒæœŸæ•°æ®ç»´æŠ¤ã€‚
+ * io Ä£¿é£¨Ä£¿é¸ºÔğÈË£ºjoker£©£ºCSV ¶ÁĞ´ºÍÔËĞĞÆÚÊı¾İÎ¬»¤¡£
  *
- * æ–‡ä»¶ä¸­çš„æ•°æ®æ ¼å¼ï¼š
+ * ÎÄ¼şÖĞµÄÊı¾İ¸ñÊ½£º
  *   courses.csv : id,name,credit,capacity,slotCnt,slots,prereqCnt,prereqs
  *   students.csv: sid,name,grade,chosenCnt,chosen
  *
- * æœ¬æ¨¡å—ä½¿ç”¨è°ƒç”¨æ–¹ä¼ å…¥çš„å›ºå®šæ•°ç»„ï¼Œä¸åŠ¨æ€ç”³è¯·å†…å­˜ã€‚
- * æœ¬æ–‡ä»¶é¡¶éƒ¨çš„ <cstdio>ã€<cstring>ã€<cstdlib>ã€<cctype> æ˜¯ C++ é£æ ¼çš„ C æ ‡å‡†åº“å¤´ï¼›
- * å¯¹åº”çš„ C è¯­è¨€å¤´æ–‡ä»¶åˆ†åˆ«æ˜¯ <stdio.h>ã€<string.h>ã€<stdlib.h>ã€<ctype.h>ã€‚
+ * ±¾Ä£¿éÊ¹ÓÃµ÷ÓÃ·½´«ÈëµÄ¹Ì¶¨Êı×é£¬²»¶¯Ì¬ÉêÇëÄÚ´æ¡£
+ * ±¾ÎÄ¼ş¶¥²¿µÄ <cstdio>¡¢<cstring>¡¢<cstdlib>¡¢<cctype> ÊÇ C++ ·ç¸ñµÄ C ±ê×¼¿âÍ·£»
+ * ¶ÔÓ¦µÄ C ÓïÑÔÍ·ÎÄ¼ş·Ö±ğÊÇ <stdio.h>¡¢<string.h>¡¢<stdlib.h>¡¢<ctype.h>¡£
  */
 
-/* å»æ‰è¡Œé¦–å°¾çš„ç©ºç™½å’Œ \r\n */
+/* È¥µôĞĞÊ×Î²µÄ¿Õ°×ºÍ \r\n */
 static void trim(char *s)
 {
     if (!s) return;
@@ -30,13 +30,13 @@ static void trim(char *s)
 }
 
 /*
- * æŒ‰é€—å·æŠŠä¸€è¡Œåˆ‡å¼€ï¼Œä¿ç•™ç©ºå­—æ®µã€‚
+ * °´¶ººÅ°ÑÒ»ĞĞÇĞ¿ª£¬±£Áô¿Õ×Ö¶Î¡£
  *
- * åšæ³•ï¼šç›´æ¥ä¿®æ”¹åŸå­—ç¬¦ä¸² lineï¼ŒæŠŠæ¯ä¸ªé€—å·æ”¹æˆå­—ç¬¦ä¸²ç»“æŸç¬¦ '\0'ï¼Œ
- * è®© fields[] çš„æ¯ä¸€é¡¹æŒ‡å‘è¯¥å­—æ®µçš„èµ·å§‹ä½ç½®ã€‚ä¾‹å¦‚ï¼š
- *   "101,æ•°æ®ç»“æ„,3" -> fields[0]="101", fields[1]="æ•°æ®ç»“æ„", fields[2]="3"
- * æœ«å°¾ç©ºå­—æ®µä¹Ÿä¼šä¿ç•™ï¼Œå› æ­¤ prereqs / chosen ä¸ºç©ºæ—¶ä¹Ÿèƒ½æŒ‰å­—æ®µä½ç½®è¯»å–ã€‚
- * è¿”å›å€¼ï¼šåˆ‡å‡ºçš„å­—æ®µæ•°ï¼›æœ€å¤šåˆ‡ maxFields æ®µã€‚
+ * ×ö·¨£ºÖ±½ÓĞŞ¸ÄÔ­×Ö·û´® line£¬°ÑÃ¿¸ö¶ººÅ¸Ä³É×Ö·û´®½áÊø·û '\0'£¬
+ * ÈÃ fields[] µÄÃ¿Ò»ÏîÖ¸Ïò¸Ã×Ö¶ÎµÄÆğÊ¼Î»ÖÃ¡£ÀıÈç£º
+ *   "101,Êı¾İ½á¹¹,3" -> fields[0]="101", fields[1]="Êı¾İ½á¹¹", fields[2]="3"
+ * Ä©Î²¿Õ×Ö¶ÎÒ²»á±£Áô£¬Òò´Ë prereqs / chosen Îª¿ÕÊ±Ò²ÄÜ°´×Ö¶ÎÎ»ÖÃ¶ÁÈ¡¡£
+ * ·µ»ØÖµ£ºÇĞ³öµÄ×Ö¶ÎÊı£»×î¶àÇĞ maxFields ¶Î¡£
  */
 static int split_fields(char *line, char *fields[], int maxFields)
 {
@@ -49,10 +49,10 @@ static int split_fields(char *line, char *fields[], int maxFields)
 }
 
 /*
- * è§£ææ—¶é—´æ®µå­—ç¬¦ä¸²ï¼Œä¾‹å¦‚ "1:1-2|3:5-6" -> TimeSlot æ•°ç»„ã€‚
- * æ¯ä¸€æ®µæ ¼å¼ä¸ºâ€œæ˜ŸæœŸ:å¼€å§‹-ç»“æŸâ€ï¼Œç”¨ '|' åˆ†éš”ã€‚
- * è¿”å›å€¼ï¼šè§£æå‡ºçš„æ—¶é—´æ®µæ¡æ•°ï¼›æ ¼å¼é”™è¯¯æˆ–æ•°å€¼è¶Šç•Œè¿”å› -1ã€‚
- * åˆæ³•æ€§ï¼šæ˜ŸæœŸ 1..7ï¼ŒèŠ‚æ¬¡ 1..12ï¼Œå¼€å§‹ <= ç»“æŸã€‚
+ * ½âÎöÊ±¼ä¶Î×Ö·û´®£¬ÀıÈç "1:1-2|3:5-6" -> TimeSlot Êı×é¡£
+ * Ã¿Ò»¶Î¸ñÊ½Îª¡°ĞÇÆÚ:¿ªÊ¼-½áÊø¡±£¬ÓÃ '|' ·Ö¸ô¡£
+ * ·µ»ØÖµ£º½âÎö³öµÄÊ±¼ä¶ÎÌõÊı£»¸ñÊ½´íÎó»òÊıÖµÔ½½ç·µ»Ø -1¡£
+ * ºÏ·¨ĞÔ£ºĞÇÆÚ 1..7£¬½Ú´Î 1..12£¬¿ªÊ¼ <= ½áÊø¡£
  */
 static int parse_slots(const char *s, TimeSlot out[], int maxSlots)
 {
@@ -74,8 +74,8 @@ static int parse_slots(const char *s, TimeSlot out[], int maxSlots)
 }
 
 /*
- * è§£æè¯¾ç¨‹å·å­—ç¬¦ä¸²ï¼Œä¾‹å¦‚ "101|102" -> int æ•°ç»„ã€‚
- * è¿”å›å€¼ï¼šè§£æå‡ºçš„ä¸ªæ•°ï¼›æ ¼å¼é”™è¯¯è¿”å› -1ã€‚
+ * ½âÎö¿Î³ÌºÅ×Ö·û´®£¬ÀıÈç "101|102" -> int Êı×é¡£
+ * ·µ»ØÖµ£º½âÎö³öµÄ¸öÊı£»¸ñÊ½´íÎó·µ»Ø -1¡£
  */
 static int parse_ids(const char *s, int out[], int maxIds)
 {
@@ -94,15 +94,15 @@ static int parse_ids(const char *s, int out[], int maxIds)
     return cnt;
 }
 
-/* ---------- è¯»è¯¾ç¨‹ ---------- */
+/* ---------- ¶Á¿Î³Ì ---------- */
 /*
- * ä» CSV è¯»å–è¯¾ç¨‹åˆ° courses[]ã€‚
+ * ´Ó CSV ¶ÁÈ¡¿Î³Ìµ½ courses[]¡£
  *
- * é€è¡Œè¯»å–ï¼Œç©ºè¡Œå’Œè¡¨å¤´è·³è¿‡ï¼›æ¯è¡Œçš„å­—æ®µå«ä¹‰ï¼š
+ * ÖğĞĞ¶ÁÈ¡£¬¿ÕĞĞºÍ±íÍ·Ìø¹ı£»Ã¿ĞĞµÄ×Ö¶Îº¬Òå£º
  *   id, name, credit, capacity, slotCnt, slots, prereqCnt, prereqs
- * å¦‚æœæŸè¡Œå­—æ®µä¸è¶³æˆ–æ ¼å¼é”™è¯¯ï¼Œå°±æ‰“å°è­¦å‘Šå¹¶è·³è¿‡è¯¥è¡Œï¼Œä¸ä¸­æ–­æ•´ä¸ªåŠ è½½ã€‚
- * æˆåŠŸæ‰“å¼€æ–‡ä»¶å¹¶å¤„ç†å®Œè¿”å› OKï¼›æ‰“ä¸å¼€æ–‡ä»¶è¿”å› ERR_IOã€‚
- * æ³¨æ„ï¼šè¯»å…¥æ—¶æ‰€æœ‰è¯¾ç¨‹çš„ enrolled éƒ½è®¾ä¸º 0ï¼Œç¨åç”± main æ ¹æ®å­¦ç”Ÿ chosen é‡ç®—ã€‚
+ * Èç¹ûÄ³ĞĞ×Ö¶Î²»×ã»ò¸ñÊ½´íÎó£¬¾Í´òÓ¡¾¯¸æ²¢Ìø¹ı¸ÃĞĞ£¬²»ÖĞ¶ÏÕû¸ö¼ÓÔØ¡£
+ * ³É¹¦´ò¿ªÎÄ¼ş²¢´¦ÀíÍê·µ»Ø OK£»´ò²»¿ªÎÄ¼ş·µ»Ø ERR_IO¡£
+ * ×¢Òâ£º¶ÁÈëÊ±ËùÓĞ¿Î³ÌµÄ enrolled ¶¼ÉèÎª 0£¬ÉÔºóÓÉ main ¸ù¾İÑ§Éú chosen ÖØËã¡£
  */
 int load_courses(const char *path, Course *courses, int *courseCnt)
 {
@@ -119,14 +119,14 @@ int load_courses(const char *path, Course *courses, int *courseCnt)
 
         char *f[8];
         int n = split_fields(line, f, 8);
-        /* è‡³å°‘è¦æœ‰ id..slots å…­ä¸ªå­—æ®µæ‰å¯èƒ½æ˜¯ä¸€è¡Œåˆæ³•è¯¾ç¨‹ã€‚ */
-        if (n < 6) { fprintf(stderr, "courses.csv ç¬¬%dè¡Œå­—æ®µä¸è¶³ï¼Œè·³è¿‡\n", lineNo); continue; }
-        /* ç¬¬ä¸€è¡Œå¦‚æœæ˜¯è¡¨å¤´ï¼Œç¬¬ä¸€åˆ—ä¸æ˜¯æ•°å­—ï¼Œç›´æ¥è·³è¿‡ã€‚ */
-        if (lineNo == 1 && !isdigit((unsigned char)f[0][0])) continue;  /* è¡¨å¤´ */
+        /* ÖÁÉÙÒªÓĞ id..slots Áù¸ö×Ö¶Î²Å¿ÉÄÜÊÇÒ»ĞĞºÏ·¨¿Î³Ì¡£ */
+        if (n < 6) { fprintf(stderr, "courses.csv µÚ%dĞĞ×Ö¶Î²»×ã£¬Ìø¹ı\n", lineNo); continue; }
+        /* µÚÒ»ĞĞÈç¹ûÊÇ±íÍ·£¬µÚÒ»ÁĞ²»ÊÇÊı×Ö£¬Ö±½ÓÌø¹ı¡£ */
+        if (lineNo == 1 && !isdigit((unsigned char)f[0][0])) continue;  /* ±íÍ· */
 
         if (cnt >= MAX_COURSES) break;
 
-        /* å…ˆæŠŠæ•´å—ç»“æ„ä½“æ¸…é›¶ï¼Œé¿å…æœªä½¿ç”¨å­—æ®µä¸­ç•™ä¸‹éšæœºå€¼ã€‚ */
+        /* ÏÈ°ÑÕû¿é½á¹¹ÌåÇåÁã£¬±ÜÃâÎ´Ê¹ÓÃ×Ö¶ÎÖĞÁôÏÂËæ»úÖµ¡£ */
         Course c;
         memset(&c, 0, sizeof(c));
         c.id = atoi(f[0]);
@@ -135,42 +135,42 @@ int load_courses(const char *path, Course *courses, int *courseCnt)
         c.capacity = atoi(f[3]);
         c.enrolled = 0;
 
-        /* å…ˆè¯»æ—¶é—´æ®µæ•°é‡ï¼Œå†è§£æ slots å­—ç¬¦ä¸²ï¼›ä¸¤è€…å¿…é¡»ä¸€è‡´ã€‚ */
+        /* ÏÈ¶ÁÊ±¼ä¶ÎÊıÁ¿£¬ÔÙ½âÎö slots ×Ö·û´®£»Á½Õß±ØĞëÒ»ÖÂ¡£ */
         int slotCnt = atoi(f[4]);
-        if (slotCnt < 0 || slotCnt > MAX_SLOTS) { fprintf(stderr, "courses.csv ç¬¬%dè¡Œ slotCnt éæ³•ï¼Œè·³è¿‡\n", lineNo); continue; }
+        if (slotCnt < 0 || slotCnt > MAX_SLOTS) { fprintf(stderr, "courses.csv µÚ%dĞĞ slotCnt ·Ç·¨£¬Ìø¹ı\n", lineNo); continue; }
         int got = parse_slots(f[5], c.slots, MAX_SLOTS);
-        if (got != slotCnt) { fprintf(stderr, "courses.csv ç¬¬%dè¡Œ slots æ ¼å¼é”™ï¼Œè·³è¿‡\n", lineNo); continue; }
+        if (got != slotCnt) { fprintf(stderr, "courses.csv µÚ%dĞĞ slots ¸ñÊ½´í£¬Ìø¹ı\n", lineNo); continue; }
         c.slotCnt = slotCnt;
 
         /*
-         * prereqCnt å’Œ prereqs å…è®¸ä¸ºç©ºã€‚æ²¡æœ‰å…ˆä¿®è¯¾æ—¶ prereqCnt ä¸º 0ï¼Œ
-         * åé¢çš„ prereqs å­—æ®µå¯ä»¥ä¸ºç©ºã€‚
+         * prereqCnt ºÍ prereqs ÔÊĞíÎª¿Õ¡£Ã»ÓĞÏÈĞŞ¿ÎÊ± prereqCnt Îª 0£¬
+         * ºóÃæµÄ prereqs ×Ö¶Î¿ÉÒÔÎª¿Õ¡£
          */
         c.prereqCnt = (n > 6) ? atoi(f[6]) : 0;
-        if (c.prereqCnt < 0 || c.prereqCnt > MAX_PREREQ) { fprintf(stderr, "courses.csv ç¬¬%dè¡Œ prereqCnt éæ³•ï¼Œè·³è¿‡\n", lineNo); continue; }
+        if (c.prereqCnt < 0 || c.prereqCnt > MAX_PREREQ) { fprintf(stderr, "courses.csv µÚ%dĞĞ prereqCnt ·Ç·¨£¬Ìø¹ı\n", lineNo); continue; }
         if (c.prereqCnt > 0) {
-            if (n <= 7) { fprintf(stderr, "courses.csv ç¬¬%dè¡Œç¼º prereqsï¼Œè·³è¿‡\n", lineNo); continue; }
+            if (n <= 7) { fprintf(stderr, "courses.csv µÚ%dĞĞÈ± prereqs£¬Ìø¹ı\n", lineNo); continue; }
             int gotp = parse_ids(f[7], c.prereq, MAX_PREREQ);
-            if (gotp != c.prereqCnt) { fprintf(stderr, "courses.csv ç¬¬%dè¡Œ prereqs æ ¼å¼é”™ï¼Œè·³è¿‡\n", lineNo); continue; }
+            if (gotp != c.prereqCnt) { fprintf(stderr, "courses.csv µÚ%dĞĞ prereqs ¸ñÊ½´í£¬Ìø¹ı\n", lineNo); continue; }
         }
 
         courses[cnt++] = c;
     }
 
     fclose(fp);
-    /* æ— è®ºè¯»å…¥å‡ é—¨è¯¾ï¼Œéƒ½é€šè¿‡æŒ‡é’ˆæŠŠæ•°é‡å¸¦å›ç»™è°ƒç”¨æ–¹ã€‚ */
+    /* ÎŞÂÛ¶ÁÈë¼¸ÃÅ¿Î£¬¶¼Í¨¹ıÖ¸Õë°ÑÊıÁ¿´ø»Ø¸øµ÷ÓÃ·½¡£ */
     *courseCnt = cnt;
     return OK;
 }
 
-/* ---------- è¯»å­¦ç”Ÿ ---------- */
+/* ---------- ¶ÁÑ§Éú ---------- */
 /*
- * ä» CSV è¯»å–å­¦ç”Ÿåˆ° students[]ã€‚
+ * ´Ó CSV ¶ÁÈ¡Ñ§Éúµ½ students[]¡£
  *
- * æ¯è¡Œå­—æ®µå«ä¹‰ï¼šsid, name, grade, chosenCnt, chosen
- * chosen æ˜¯å·²é€‰è¯¾ç¨‹å·ï¼Œå¤šä¸ªç”¨ '|' åˆ†éš”ï¼›æ²¡æœ‰å·²é€‰è¯¾ç¨‹æ—¶ chosenCnt ä¸º 0ã€‚
- * æ ¼å¼é”™è¯¯çš„è¡Œè·³è¿‡å¹¶æ‰“å°è­¦å‘Šï¼›æ‰“ä¸å¼€æ–‡ä»¶è¿”å› ERR_IOã€‚
- * æ³¨æ„ï¼šè¯»å–æ—¶ä¸å¯¹ chosen ä¸­çš„è¯¾ç¨‹å·åšå­˜åœ¨æ€§æ£€æŸ¥ï¼Œåç»­é€‰è¯¾/ç»Ÿè®¡æ—¶å†å¤„ç†ã€‚
+ * Ã¿ĞĞ×Ö¶Îº¬Òå£ºsid, name, grade, chosenCnt, chosen
+ * chosen ÊÇÒÑÑ¡¿Î³ÌºÅ£¬¶à¸öÓÃ '|' ·Ö¸ô£»Ã»ÓĞÒÑÑ¡¿Î³ÌÊ± chosenCnt Îª 0¡£
+ * ¸ñÊ½´íÎóµÄĞĞÌø¹ı²¢´òÓ¡¾¯¸æ£»´ò²»¿ªÎÄ¼ş·µ»Ø ERR_IO¡£
+ * ×¢Òâ£º¶ÁÈ¡Ê±²»¶Ô chosen ÖĞµÄ¿Î³ÌºÅ×ö´æÔÚĞÔ¼ì²é£¬ºóĞøÑ¡¿Î/Í³¼ÆÊ±ÔÙ´¦Àí¡£
  */
 int load_students(const char *path, Student *students, int *studentCnt)
 {
@@ -187,28 +187,28 @@ int load_students(const char *path, Student *students, int *studentCnt)
 
         char *f[6];
         int n = split_fields(line, f, 6);
-        /* è‡³å°‘è¦è¯»åˆ° sid,name,grade,chosenCnt å››ä¸ªå­—æ®µã€‚ */
-        if (n < 4) { fprintf(stderr, "students.csv ç¬¬%dè¡Œå­—æ®µä¸è¶³ï¼Œè·³è¿‡\n", lineNo); continue; }
-        /* è¡¨å¤´è¡Œçš„ç¬¬ä¸‰åˆ—æ˜¯ "grade"ï¼Œä¸æ˜¯æ•°å­—ã€‚ */
-        if (lineNo == 1 && !isdigit((unsigned char)f[2][0])) continue;  /* è¡¨å¤´ */
+        /* ÖÁÉÙÒª¶Áµ½ sid,name,grade,chosenCnt ËÄ¸ö×Ö¶Î¡£ */
+        if (n < 4) { fprintf(stderr, "students.csv µÚ%dĞĞ×Ö¶Î²»×ã£¬Ìø¹ı\n", lineNo); continue; }
+        /* ±íÍ·ĞĞµÄµÚÈıÁĞÊÇ "grade"£¬²»ÊÇÊı×Ö¡£ */
+        if (lineNo == 1 && !isdigit((unsigned char)f[2][0])) continue;  /* ±íÍ· */
 
         if (cnt >= MAX_STUDENTS) break;
 
-        /* ç»“æ„ä½“æ¸…é›¶åé€ä¸ªå­—æ®µèµ‹å€¼ã€‚ */
+        /* ½á¹¹ÌåÇåÁãºóÖğ¸ö×Ö¶Î¸³Öµ¡£ */
         Student s;
         memset(&s, 0, sizeof(s));
         strncpy(s.sid, f[0], MAX_SID - 1);
         strncpy(s.name, f[1], MAX_NAME - 1);
         s.grade = atoi(f[2]);
 
-        /* å·²é€‰è¯¾ç¨‹æ•°é‡å¿…é¡»å’Œ chosen çš„å®é™…æ¡æ•°ä¸€è‡´ã€‚ */
+        /* ÒÑÑ¡¿Î³ÌÊıÁ¿±ØĞëºÍ chosen µÄÊµ¼ÊÌõÊıÒ»ÖÂ¡£ */
         int chosenCnt = atoi(f[3]);
-        if (chosenCnt < 0 || chosenCnt > MAX_CHOSEN) { fprintf(stderr, "students.csv ç¬¬%dè¡Œ chosenCnt éæ³•ï¼Œè·³è¿‡\n", lineNo); continue; }
+        if (chosenCnt < 0 || chosenCnt > MAX_CHOSEN) { fprintf(stderr, "students.csv µÚ%dĞĞ chosenCnt ·Ç·¨£¬Ìø¹ı\n", lineNo); continue; }
         s.chosenCnt = chosenCnt;
         if (chosenCnt > 0) {
-            if (n <= 4) { fprintf(stderr, "students.csv ç¬¬%dè¡Œç¼º chosenï¼Œè·³è¿‡\n", lineNo); continue; }
+            if (n <= 4) { fprintf(stderr, "students.csv µÚ%dĞĞÈ± chosen£¬Ìø¹ı\n", lineNo); continue; }
             int got = parse_ids(f[4], s.chosen, MAX_CHOSEN);
-            if (got != chosenCnt) { fprintf(stderr, "students.csv ç¬¬%dè¡Œ chosen æ ¼å¼é”™ï¼Œè·³è¿‡\n", lineNo); continue; }
+            if (got != chosenCnt) { fprintf(stderr, "students.csv µÚ%dĞĞ chosen ¸ñÊ½´í£¬Ìø¹ı\n", lineNo); continue; }
         }
 
         students[cnt++] = s;
@@ -219,11 +219,11 @@ int load_students(const char *path, Student *students, int *studentCnt)
     return OK;
 }
 
-/* ---------- å­˜è¯¾ç¨‹ ---------- */
+/* ---------- ´æ¿Î³Ì ---------- */
 /*
- * æŠŠæ‰€æœ‰è¯¾ç¨‹æŒ‰ CSV æ ¼å¼å†™å…¥ pathã€‚
- * æ–‡ä»¶ä¼šè¢«è¦†ç›–ï¼›æ¯é—¨è¯¾ä¸€è¡Œï¼Œæ—¶é—´æ®µç”¨ '|' è¿æ¥ï¼Œå…ˆä¿®è¯¾ id ä¹Ÿç”¨ '|' è¿æ¥ã€‚
- * æˆåŠŸè¿”å› OKï¼›æ‰“å¼€æ–‡ä»¶å¤±è´¥è¿”å› ERR_IOã€‚
+ * °ÑËùÓĞ¿Î³Ì°´ CSV ¸ñÊ½Ğ´Èë path¡£
+ * ÎÄ¼ş»á±»¸²¸Ç£»Ã¿ÃÅ¿ÎÒ»ĞĞ£¬Ê±¼ä¶ÎÓÃ '|' Á¬½Ó£¬ÏÈĞŞ¿Î id Ò²ÓÃ '|' Á¬½Ó¡£
+ * ³É¹¦·µ»Ø OK£»´ò¿ªÎÄ¼şÊ§°Ü·µ»Ø ERR_IO¡£
  */
 int save_courses(const char *path, const Course *courses, int courseCnt)
 {
@@ -233,8 +233,8 @@ int save_courses(const char *path, const Course *courses, int courseCnt)
     fprintf(fp, "id,name,credit,capacity,slotCnt,slots,prereqCnt,prereqs\n");
     for (int i = 0; i < courseCnt; i++) {
         /*
-         * const Course &c æ˜¯ C++ çš„åªè¯»å¼•ç”¨ï¼Œä½œç”¨ç›¸å½“äºç»™ courses[i] èµ·ä¸ªåˆ«åï¼›
-         * è¿™é‡Œåªæ˜¯ä¸ºäº†è®©ä¸‹é¢çš„ c.field å†™æ³•æ›´çŸ­ã€‚C è¯­è¨€é‡Œå¯ä»¥ç”¨æŒ‡é’ˆä»£æ›¿ã€‚
+         * const Course &c ÊÇ C++ µÄÖ»¶ÁÒıÓÃ£¬×÷ÓÃÏàµ±ÓÚ¸ø courses[i] Æğ¸ö±ğÃû£»
+         * ÕâÀïÖ»ÊÇÎªÁËÈÃÏÂÃæµÄ c.field Ğ´·¨¸ü¶Ì¡£C ÓïÑÔÀï¿ÉÒÔÓÃÖ¸Õë´úÌæ¡£
          */
         const Course &c = courses[i];
         fprintf(fp, "%d,%s,%d,%d,%d,", c.id, c.name, c.credit, c.capacity, c.slotCnt);
@@ -254,11 +254,11 @@ int save_courses(const char *path, const Course *courses, int courseCnt)
     return OK;
 }
 
-/* ---------- å­˜å­¦ç”Ÿ ---------- */
+/* ---------- ´æÑ§Éú ---------- */
 /*
- * æŠŠæ‰€æœ‰å­¦ç”ŸæŒ‰ CSV æ ¼å¼å†™å…¥ pathã€‚
- * å­—æ®µé¡ºåºï¼šsid,name,grade,chosenCnt,chosenã€‚
- * æˆåŠŸè¿”å› OKï¼›æ‰“å¼€æ–‡ä»¶å¤±è´¥è¿”å› ERR_IOã€‚
+ * °ÑËùÓĞÑ§Éú°´ CSV ¸ñÊ½Ğ´Èë path¡£
+ * ×Ö¶ÎË³Ğò£ºsid,name,grade,chosenCnt,chosen¡£
+ * ³É¹¦·µ»Ø OK£»´ò¿ªÎÄ¼şÊ§°Ü·µ»Ø ERR_IO¡£
  */
 int save_students(const char *path, const Student *students, int studentCnt)
 {
@@ -267,7 +267,7 @@ int save_students(const char *path, const Student *students, int studentCnt)
 
     fprintf(fp, "sid,name,grade,chosenCnt,chosen\n");
     for (int i = 0; i < studentCnt; i++) {
-        /* åŒ save_coursesï¼šconst Student &s ä¸­çš„ & æ˜¯ C++ å¼•ç”¨ï¼Œè¿™é‡Œåªè¯» students[i]ã€‚ */
+        /* Í¬ save_courses£ºconst Student &s ÖĞµÄ & ÊÇ C++ ÒıÓÃ£¬ÕâÀïÖ»¶Á students[i]¡£ */
         const Student &s = students[i];
         fprintf(fp, "%s,%s,%d,%d,", s.sid, s.name, s.grade, s.chosenCnt);
         for (int j = 0; j < s.chosenCnt; j++) {
@@ -282,11 +282,11 @@ int save_students(const char *path, const Student *students, int studentCnt)
 }
 
 /*
- * æ£€æŸ¥ä¸€ä¸ªå®šé•¿å­—ç¬¦æ•°ç»„æ˜¯å¦é€‚åˆå†™å…¥ CSVï¼š
- *   1. éç©ºï¼›
- *   2. åœ¨ maxLen å­—èŠ‚å†…èƒ½é‡åˆ° '\0'ï¼ˆå­—ç¬¦ä¸²åˆæ³•ç»“æŸï¼‰ï¼›
- *   3. ä¸åŒ…å«è‹±æ–‡é€—å·ï¼ˆå¦åˆ™ä¼šæŠŠ CSV çš„ä¸€ä¸ªå­—æ®µæ‹†æˆä¸¤ä¸ªï¼‰ã€‚
- * è¿”å› 1 è¡¨ç¤ºåˆæ³•ï¼Œ0 è¡¨ç¤ºä¸åˆæ³•ã€‚
+ * ¼ì²éÒ»¸ö¶¨³¤×Ö·ûÊı×éÊÇ·ñÊÊºÏĞ´Èë CSV£º
+ *   1. ·Ç¿Õ£»
+ *   2. ÔÚ maxLen ×Ö½ÚÄÚÄÜÓöµ½ '\0'£¨×Ö·û´®ºÏ·¨½áÊø£©£»
+ *   3. ²»°üº¬Ó¢ÎÄ¶ººÅ£¨·ñÔò»á°Ñ CSV µÄÒ»¸ö×Ö¶Î²ğ³ÉÁ½¸ö£©¡£
+ * ·µ»Ø 1 ±íÊ¾ºÏ·¨£¬0 ±íÊ¾²»ºÏ·¨¡£
  */
 static int valid_text(const char *s, int maxLen)
 {
@@ -296,18 +296,18 @@ static int valid_text(const char *s, int maxLen)
     return 1;
 }
 
-/* ---------- æ–°å¢è¯¾ç¨‹ ---------- */
+/* ---------- ĞÂÔö¿Î³Ì ---------- */
 /*
- * æŠŠ newCourse è¿½åŠ åˆ° courses[] æœ«å°¾ã€‚
+ * °Ñ newCourse ×·¼Óµ½ courses[] Ä©Î²¡£
  *
- * æ£€æŸ¥é¡¹ï¼š
- *   - æ•°ç»„æœªæ»¡ï¼›
- *   - è¯¾ç¨‹å·ä¸ºæ­£ã€ä¸é‡å¤ï¼›
- *   - è¯¾ç¨‹ååˆæ³•ï¼Œå­¦åˆ† > 0ï¼Œå®¹é‡ >= 0ï¼›
- *   - æ—¶é—´æ®µæ•°é‡ã€æ¯ä¸ªæ—¶é—´æ®µèŒƒå›´åˆæ³•ï¼›
- *   - å…ˆä¿®è¯¾æ•°é‡åˆæ³•ï¼Œå…ˆä¿®è¯¾ä¸èƒ½æ˜¯è‡ªèº«ã€ä¸èƒ½é‡å¤ï¼Œä¸”å¿…é¡»å·²å­˜åœ¨äºè¯¾ç¨‹æ± ã€‚
- * æ–°è¯¾ç¨‹çš„ enrolled å›ºå®šä¸º 0ï¼ˆè¿˜æ²¡æœ‰äººé€‰ï¼‰ã€‚
- * åªä¿®æ”¹å†…å­˜æ•°ç»„ï¼Œä¸å†™æ–‡ä»¶ã€‚è¿”å› OK æˆ–å¯¹åº” ERR_*ã€‚
+ * ¼ì²éÏî£º
+ *   - Êı×éÎ´Âú£»
+ *   - ¿Î³ÌºÅÎªÕı¡¢²»ÖØ¸´£»
+ *   - ¿Î³ÌÃûºÏ·¨£¬Ñ§·Ö > 0£¬ÈİÁ¿ >= 0£»
+ *   - Ê±¼ä¶ÎÊıÁ¿¡¢Ã¿¸öÊ±¼ä¶Î·¶Î§ºÏ·¨£»
+ *   - ÏÈĞŞ¿ÎÊıÁ¿ºÏ·¨£¬ÏÈĞŞ¿Î²»ÄÜÊÇ×ÔÉí¡¢²»ÄÜÖØ¸´£¬ÇÒ±ØĞëÒÑ´æÔÚÓÚ¿Î³Ì³Ø¡£
+ * ĞÂ¿Î³ÌµÄ enrolled ¹Ì¶¨Îª 0£¨»¹Ã»ÓĞÈËÑ¡£©¡£
+ * Ö»ĞŞ¸ÄÄÚ´æÊı×é£¬²»Ğ´ÎÄ¼ş¡£·µ»Ø OK »ò¶ÔÓ¦ ERR_*¡£
  */
 int add_course(Course *courses, int *courseCnt, const Course *newCourse)
 {
@@ -321,7 +321,7 @@ int add_course(Course *courses, int *courseCnt, const Course *newCourse)
     if (newCourse->slotCnt < 0 || newCourse->slotCnt > MAX_SLOTS) return ERR_INVALID;
 
     for (int i = 0; i < newCourse->slotCnt; i++) {
-        /* åŒå…¶ä»–åœ°æ–¹çš„ const &ï¼šåªè¯»å¼•ç”¨ï¼Œç­‰ä»·äºè¯»å– newCourse->slots[i]ã€‚ */
+        /* Í¬ÆäËûµØ·½µÄ const &£ºÖ»¶ÁÒıÓÃ£¬µÈ¼ÛÓÚ¶ÁÈ¡ newCourse->slots[i]¡£ */
         const TimeSlot &t = newCourse->slots[i];
         if (t.day < 1 || t.day > 7 || t.start < 1 || t.end > 12 || t.start > t.end)
             return ERR_INVALID;
@@ -332,15 +332,15 @@ int add_course(Course *courses, int *courseCnt, const Course *newCourse)
 
     for (int i = 0; i < newCourse->prereqCnt; i++) {
         int pid = newCourse->prereq[i];
-        /* å…ˆä¿®è¯¾ä¸èƒ½æ˜¯è‡ªå·±ï¼Œä¹Ÿä¸èƒ½é‡å¤å†™åŒä¸€ä¸ªè¯¾ç¨‹å·ã€‚ */
+        /* ÏÈĞŞ¿Î²»ÄÜÊÇ×Ô¼º£¬Ò²²»ÄÜÖØ¸´Ğ´Í¬Ò»¸ö¿Î³ÌºÅ¡£ */
         if (pid <= 0 || pid == newCourse->id) return ERR_INVALID;
         for (int j = 0; j < i; j++)
             if (newCourse->prereq[j] == pid) return ERR_INVALID;
-        /* å…ˆä¿®è¯¾å¿…é¡»å·²ç»å­˜åœ¨äºå½“å‰è¯¾ç¨‹æ•°ç»„ä¸­ã€‚ */
+        /* ÏÈĞŞ¿Î±ØĞëÒÑ¾­´æÔÚÓÚµ±Ç°¿Î³ÌÊı×éÖĞ¡£ */
         if (course_find(courses, *courseCnt, pid) < 0) return ERR_NOT_FOUND;
     }
 
-    /* ç»“æ„ä½“èµ‹å€¼ä¼šæŠŠæ‰€æœ‰å­—æ®µå¤åˆ¶åˆ°æ•°ç»„æœ«å°¾ï¼›enrolled é‡ç½®ä¸º 0ã€‚ */
+    /* ½á¹¹Ìå¸³Öµ»á°ÑËùÓĞ×Ö¶Î¸´ÖÆµ½Êı×éÄ©Î²£»enrolled ÖØÖÃÎª 0¡£ */
     Course c = *newCourse;
     c.enrolled = 0;
     courses[*courseCnt] = c;
@@ -348,13 +348,13 @@ int add_course(Course *courses, int *courseCnt, const Course *newCourse)
     return OK;
 }
 
-/* ---------- æ–°å¢å­¦ç”Ÿï¼ˆåˆå§‹æœªé€‰è¯¾ï¼‰ ---------- */
+/* ---------- ĞÂÔöÑ§Éú£¨³õÊ¼Î´Ñ¡¿Î£© ---------- */
 /*
- * æŠŠ newStudent è¿½åŠ åˆ° students[] æœ«å°¾ã€‚
+ * °Ñ newStudent ×·¼Óµ½ students[] Ä©Î²¡£
  *
- * æ£€æŸ¥é¡¹ï¼šæ•°ç»„æœªæ»¡ã€å­¦å·/å§“ååˆæ³•ä¸”å”¯ä¸€ã€å¹´çº§ > 0ã€‚
- * æ–°å­¦ç”Ÿå¿…é¡»æ²¡æœ‰å·²é€‰è¯¾ç¨‹ï¼šchosenCnt å¿…é¡»ä¸º 0ï¼Œè¿½åŠ åä¼šå†æ¬¡æ¸…ç©º chosen æ•°ç»„ã€‚
- * è¿™æ ·ä¸ä¼šæ”¹å˜ä»»ä½•è¯¾ç¨‹çš„ enrolledï¼Œä¿æŒâ€œchosen ä¸ enrolled ä¸€è‡´â€çš„ä¸å˜é‡ã€‚
+ * ¼ì²éÏî£ºÊı×éÎ´Âú¡¢Ñ§ºÅ/ĞÕÃûºÏ·¨ÇÒÎ¨Ò»¡¢Äê¼¶ > 0¡£
+ * ĞÂÑ§Éú±ØĞëÃ»ÓĞÒÑÑ¡¿Î³Ì£ºchosenCnt ±ØĞëÎª 0£¬×·¼Óºó»áÔÙ´ÎÇå¿Õ chosen Êı×é¡£
+ * ÕâÑù²»»á¸Ä±äÈÎºÎ¿Î³ÌµÄ enrolled£¬±£³Ö¡°chosen Óë enrolled Ò»ÖÂ¡±µÄ²»±äÁ¿¡£
  */
 int add_student(Student *students, int *studentCnt, const Student *newStudent)
 {
@@ -377,13 +377,13 @@ int add_student(Student *students, int *studentCnt, const Student *newStudent)
     return OK;
 }
 
-/* ---------- è°ƒæ•´è¯¾ç¨‹å®¹é‡ï¼ˆä¸»è¦ç”¨äºæ¼”ç¤ºç»Ÿä¸€æŠ½ç­¾ï¼‰ ---------- */
+/* ---------- µ÷Õû¿Î³ÌÈİÁ¿£¨Ö÷ÒªÓÃÓÚÑİÊ¾Í³Ò»³éÇ©£© ---------- */
 /*
- * æŠŠæŒ‡å®šè¯¾ç¨‹å·çš„ capacity æ”¹ä¸º newCapacityã€‚
- * è¯¾ç¨‹ä¸å­˜åœ¨è¿”å› ERR_NOT_FOUNDï¼›å®¹é‡ä¸ºè´Ÿè¿”å› ERR_INVALIDã€‚
+ * °ÑÖ¸¶¨¿Î³ÌºÅµÄ capacity ¸ÄÎª newCapacity¡£
+ * ¿Î³Ì²»´æÔÚ·µ»Ø ERR_NOT_FOUND£»ÈİÁ¿Îª¸º·µ»Ø ERR_INVALID¡£
  *
- * è¯´æ˜ï¼šå®¹é‡å¯ä»¥æ”¹å°ï¼Œä¹Ÿå¯ä»¥æ”¹å¤§ã€‚æ¼”ç¤ºç»Ÿä¸€æŠ½ç­¾æ—¶ï¼Œé€šå¸¸å…ˆæŠŠæ»¡å‘˜è¯¾ç¨‹çš„
- * å®¹é‡è°ƒå¤§ï¼Œä½¿â€œæœ‰å€™è¡¥ + æœ‰ç©ºä½â€åŒæ—¶æˆç«‹ï¼Œå†è¿è¡Œèœå• 6ã€‚
+ * ËµÃ÷£ºÈİÁ¿¿ÉÒÔ¸ÄĞ¡£¬Ò²¿ÉÒÔ¸Ä´ó¡£ÑİÊ¾Í³Ò»³éÇ©Ê±£¬Í¨³£ÏÈ°ÑÂúÔ±¿Î³ÌµÄ
+ * ÈİÁ¿µ÷´ó£¬Ê¹¡°ÓĞºò²¹ + ÓĞ¿ÕÎ»¡±Í¬Ê±³ÉÁ¢£¬ÔÙÔËĞĞ²Ëµ¥ 6¡£
  */
 int set_course_capacity(Course *courses, int courseCnt, int courseId, int newCapacity)
 {
