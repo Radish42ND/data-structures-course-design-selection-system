@@ -8,6 +8,9 @@
 ds_course
 tmp/
 
+# Windows 绿色版发布包（本地生成）
+release/
+
 # 本地 VS Code 任务配置
 .vscode/tasks.json
 .vscode/settings.json
