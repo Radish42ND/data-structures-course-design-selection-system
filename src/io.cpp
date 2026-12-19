@@ -274,3 +274,14 @@ int add_student(Student *students, int *studentCnt, const Student *newStudent)
     (*studentCnt)++;
     return OK;
 }
+
+/* ---------- 调整课程容量（主要用于演示统一抽签） ---------- */
+int set_course_capacity(Course *courses, int courseCnt, int courseId, int newCapacity)
+{
+    if (!courses || courseCnt < 0 || newCapacity < 0) return ERR_INVALID;
+
+    int idx = course_find(courses, courseCnt, courseId);
+    if (idx < 0) return ERR_NOT_FOUND;
+    courses[idx].capacity = newCapacity;
+    return OK;
+}

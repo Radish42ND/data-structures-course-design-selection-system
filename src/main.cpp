@@ -2,6 +2,9 @@
 #include <cstring>
 #include <cstdlib>
 #include <ctime>
+#ifdef _WIN32
+#include <windows.h>
+#endif
 #include "data.h"
 #include "io.h"
 #include "course.h"
@@ -196,6 +199,39 @@ static int add_student_from_input(Student *students, int *studentCnt)
     return 1;
 }
 
+/*
+ * 数据管理二级菜单：调整课程容量。
+ * 主要用于演示统一抽签：先让满员课程产生候补，再调大容量放出空位。
+ * 返回 0 表示遇到 EOF。
+ */
+static int adjust_capacity_from_input(Course *courses, int courseCnt)
+{
+    int cid;
+    if (!prompt_int("课程号: ", 1, 999999, &cid)) return 0;
+
+    int idx = course_find(courses, courseCnt, cid);
+    if (idx < 0) {
+        printf("找不到该课程。\n");
+        return 1;
+    }
+    printf("课程 %d %s：当前已选 %d/%d。\n",
+           courses[idx].id, courses[idx].name,
+           courses[idx].enrolled, courses[idx].capacity);
+
+    int newCapacity;
+    if (!prompt_int("新容量: ", 0, 999999, &newCapacity)) return 0;
+    int r = set_course_capacity(courses, courseCnt, cid, newCapacity);
+    if (r == OK) {
+        printf("容量已调整为 %d。\n", newCapacity);
+        printf("若该课程已有候补且容量大于已选人数，可回主菜单运行统一抽签。\n");
+    } else if (r == ERR_NOT_FOUND) {
+        printf("找不到该课程。\n");
+    } else {
+        printf("调整容量失败（错误码 %d）。\n", r);
+    }
+    return 1;
+}
+
 /* 数据管理二级菜单 */
 static void data_management_menu(Course *courses, int *courseCnt,
                                  Student *students, int *studentCnt)
@@ -206,6 +242,7 @@ static void data_management_menu(Course *courses, int *courseCnt,
         printf("========= 数据管理 =========\n");
         printf(" 1. 添加课程\n");
         printf(" 2. 添加学生\n");
+        printf(" 3. 调整课程容量（用于演示抽签）\n");
         printf(" 0. 返回主菜单\n");
         printf("当前：%d 门课程，%d 名学生\n", *courseCnt, *studentCnt);
         printf("请选择: ");
@@ -216,7 +253,7 @@ static void data_management_menu(Course *courses, int *courseCnt,
 
         int choice;
         if (sscanf(line, "%d", &choice) != 1) {
-            printf("输入无效，请输入 0~2 之间的数字。\n");
+            printf("输入无效，请输入 0~3 之间的数字。\n");
             pause_enter();
             continue;
         }
@@ -228,6 +265,10 @@ static void data_management_menu(Course *courses, int *courseCnt,
             break;
         case 2:
             if (!add_student_from_input(students, studentCnt)) return;
+            pause_enter();
+            break;
+        case 3:
+            if (!adjust_capacity_from_input(courses, *courseCnt)) return;
             pause_enter();
             break;
         case 0:
@@ -251,6 +292,12 @@ static int save_all_data(const Course *courses, int courseCnt,
 
 int main(void)
 {
+#ifdef _WIN32
+    /* 统一 Windows 控制台与标准流的编码，避免中文界面乱码。 */
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+#endif
+
     Course courses[MAX_COURSES];
     Student students[MAX_STUDENTS];
     WaitList waitlists[MAX_COURSES];
@@ -300,7 +347,7 @@ int main(void)
         printf(" 5. 查询课程候补\n");
         printf(" 6. 运行统一抽签\n");
         printf(" 7. 统计报表\n");
-        printf(" 8. 数据管理（新增课程/学生）\n");
+        printf(" 8. 数据管理（新增课程/学生/调整容量）\n");
         printf(" 0. 保存并退出\n");
         if (showAllCourses) {
             printf("\n");
