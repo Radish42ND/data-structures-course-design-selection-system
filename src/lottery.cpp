@@ -88,7 +88,10 @@ static void heap_swap(WaitList *w, int i, int j)
     w->a[j] = tmp;
 }
 
-/* 从下标 i 向上调整，使堆重新满足“父结点优先级 >= 子结点优先级”。 */
+/*
+ * 从下标 i 向上调整，使堆重新满足“父结点优先级 >= 子结点优先级”。
+ * 下标 i 的父结点下标 = (i - 1) / 2。
+ */
 static void heap_sift_up(WaitList *w, int i)
 {
     while (i > 0) {
@@ -99,7 +102,10 @@ static void heap_sift_up(WaitList *w, int i)
     }
 }
 
-/* 从下标 i 向下调整。 */
+/*
+ * 从下标 i 向下调整。
+ * 下标 i 的左孩子下标 = 2 * i + 1，右孩子下标 = 2 * i + 2。
+ */
 static void heap_sift_down(WaitList *w, int i)
 {
     while (true) {
@@ -123,6 +129,7 @@ static void heap_sift_down(WaitList *w, int i)
 /*
  * 把当前数组重新整理成大顶堆。
  * 抽签时会批量修改优先级，修改完后必须调用它恢复堆性质。
+ * 最后一个非叶子结点的下标是 size / 2 - 1；从它开始倒序下沉。
  */
 static void waitlist_heapify(WaitList *w)
 {
@@ -164,7 +171,7 @@ int waitlist_push(WaitList *w, const char *sid, int priority)
     w->a[pos] = entry;
     w->size++;
 
-    /* 新元素放在末尾，再向上调整。 */
+    /* 新元素放在末尾 pos = size，再向上调整；父结点下标 = (pos - 1) / 2。 */
     heap_sift_up(w, pos);
     return OK;
 }
@@ -181,7 +188,7 @@ int waitlist_pop(WaitList *w, char *sidOut)
 
     int last = w->size - 1;
     if (last > 0) {
-        /* 把最后一个元素搬到堆顶，再向下调整。 */
+        /* 最后一个元素的下标是 size - 1；把它搬到堆顶 a[0]，再向下调整。 */
         w->a[0] = w->a[last];
     }
     w->size = last;
