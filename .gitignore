@@ -12,12 +12,10 @@ tmp/
 # Windows 绿色版发布包（本地生成）
 release/
 
-# 课程设计报告：模板、生成产物与临时素材（不入库）
-附录1 课程设计报告模板（2026-12）(1).docx
-数据结构课程设计报告.docx
-数据结构课程设计报告.pdf
-report_work/
+# 课程设计文档：交付物与制作素材默认不入库，只保留目录说明和分工文档
+/docs/*
+!/docs/README.md
+!/docs/数据结构课程设计-小组作业分工.docx
 
-# 本地 VS Code 任务配置
-.vscode/tasks.json
-.vscode/settings.json
+# 本地 VS Code 配置
+.vscode/

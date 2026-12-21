@@ -39,11 +39,14 @@
 ├── data/
 │   ├── courses.csv
 │   └── students.csv
+├── docs/               课程设计报告、汇报 PPT 与制作素材
 ├── tmp/               编译中间产物（自动生成，不纳入 Git）
 ├── Makefile
 ├── README.md
 └── 使用说明.txt       Windows 绿色版快速说明
 ```
+
+`docs/` 中除目录说明和小组分工文档外，报告、PPT、模板及制作素材均为本地交付物，按 `.gitignore` 不纳入版本控制。目录说明和各文件用途见 [docs/README.md](docs/README.md)。
 
 ## 构建与运行
 
