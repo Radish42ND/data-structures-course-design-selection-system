@@ -17,5 +17,8 @@ release/
 !/docs/README.md
 !/docs/数据结构课程设计-小组作业分工.docx
 
+# 本地演示材料（互动 HTML、截图、讲解卡）
+/docs/演示/
+
 # 本地 VS Code 配置
 .vscode/
